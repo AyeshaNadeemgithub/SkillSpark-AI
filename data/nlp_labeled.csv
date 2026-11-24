@@ -1,0 +1,42 @@
+id,language,text,gold_skills
+E01,english,I have been stitching ladies suits at home for 5 years and I can take measurements and do clothing alterations.,basic_stitching;dress_stitching;measurements;clothing_alterations
+E02,english,"I do hand embroidery, aari work and bead work. I work about 20 hours a week.",hand_embroidery;beadwork
+E03,english,I know machine embroidery and use a sewing machine daily. I also teach stitching classes to girls in my area.,machine_embroidery;machine_stitching;basic_stitching;teaching_training
+E04,english,I make crochet items and handmade gifts and sell them on Instagram and WhatsApp.,crochet_knitting;handicrafts;social_media_marketing;smartphone_basics
+E05,english,I can sew but I cannot do embroidery.,basic_stitching
+E06,english,I stitch bridal dresses and lehenga and take orders from customers by phone.,basic_stitching;bridal_wear;dress_stitching;customer_communication
+E07,english,Experienced in pattern cutting and fabric selection. I also do finishing and ironing of garments. 3 years experience.,pattern_cutting;fabric_knowledge;finishing_pressing
+E08,english,I keep records of my income and expenses and can decide prices for my products.,bookkeeping_basic;pricing_costing
+E09,english,"I do not know sewing machine work, only hand stitching at home.",basic_stitching
+E10,english,Making kids clothes and frocks for neighbours. Also alterations.,kids_wear;dress_stitching;basic_stitching;clothing_alterations
+E11,english,I can take product photos on my phone and run a Facebook page for my small business.,product_photography;social_media_marketing
+E12,english,"Tailoring and dress making for women, plus teaching sewing classes. 8 years of experience.",basic_stitching;dress_stitching;teaching_training
+E13,english,"I do embrodery and stiching at home, also bead work.",hand_embroidery;basic_stitching;beadwork
+E14,english,"I am good at croshet and sweter knitting, also handycrafts.",crochet_knitting;handicrafts
+R01,roman_urdu,"Main ghar par ladies suit ki silai karti hoon, 6 saal ka tajurba hai. Naap bhi khud leti hoon.",dress_stitching;basic_stitching;measurements
+R02,roman_urdu,Mujhe kadhai aur tilla ka kaam aata hai. Roz 4 ghante kaam karti hoon.,hand_embroidery
+R03,roman_urdu,Silai machine par kaam karti hoon aur alteration bhi kar leti hoon.,machine_stitching;basic_stitching;clothing_alterations
+R04,roman_urdu,Mujhe silai aati hai lekin kadhai nahi aati.,basic_stitching
+R05,roman_urdu,"Dulhan ke joray aur shalwar kameez silai ka kaam karti hoon, machine kadhai bhi aati hai.",bridal_wear;dress_stitching;basic_stitching;machine_embroidery;machine_stitching
+R06,roman_urdu,Bachon ke kapray silai karti hoon aur fall pico bhi karti hoon.,kids_wear;dress_stitching;basic_stitching;fall_pico
+R07,roman_urdu,Online bechti hoon aur Instagram page chalati hoon. Product ki photo bhi khud leti hoon.,online_selling;social_media_marketing;product_photography
+R08,roman_urdu,"Crosha aur sweater bunai ka kaam karti hoon, kabhi kabhi dastkari ki cheezein bhi banati hoon.",crochet_knitting;handicrafts
+R09,roman_urdu,"Kapron ki katai aur naap lena aata hai, 2 saal se ye kaam kar rahi hoon.",pattern_cutting;measurements
+R10,roman_urdu,Mujhe hisab kitab rakhna aata hai aur rate tay karna bhi.,bookkeeping_basic;pricing_costing
+R11,roman_urdu,Main silai sikhati hoon aur girls ko tailoring classes deti hoon.,basic_stitching;teaching_training
+R12,roman_urdu,"Moti ka kaam aur jewellery banana mujhe pasand hai, bachon ki frock bhi bana leti hoon.",beadwork;kids_wear;dress_stitching;basic_stitching
+R13,roman_urdu,"Mujhe kadahi aur dastakri ka kaam aata hai, naap bhi leti hoon.",hand_embroidery;handicrafts;measurements
+R14,roman_urdu,Mein embroidry aur crochey ka kam karti hoon.,hand_embroidery;crochet_knitting
+U01,urdu,میں گھر پر لیڈیز سوٹ کی سلائی کرتی ہوں اور ناپ بھی خود لیتی ہوں۔ ۵ سال کا تجربہ ہے۔,dress_stitching;basic_stitching;measurements
+U02,urdu,مجھے ہاتھ کی کڑھائی اور آری کا کام آتا ہے۔ روزانہ 4 گھنٹے کام کرتی ہوں۔,hand_embroidery
+U03,urdu,میں سلائی مشین پر کام کرتی ہوں اور کپڑوں کی مرمت بھی کرتی ہوں۔,machine_stitching;basic_stitching;clothing_alterations
+U04,urdu,مجھے سلائی آتی ہے مگر کڑھائی نہیں آتی۔,basic_stitching
+U05,urdu,میں دلہن کے جوڑے اور شلوار قمیض سلائی کرتی ہوں۔ کمپیوٹر کڑھائی بھی کرتی ہوں۔,bridal_wear;dress_stitching;basic_stitching;machine_embroidery;machine_stitching
+U06,urdu,بچوں کے کپڑے سلائی کرتی ہوں اور فال پیکو بھی کرتی ہوں۔,kids_wear;dress_stitching;basic_stitching;fall_pico
+U07,urdu,میں آن لائن بیچتی ہوں اور انسٹاگرام پیج چلاتی ہوں۔ پروڈکٹ کی تصویر خود لیتی ہوں۔,online_selling;social_media_marketing;product_photography
+U08,urdu,کروشیا اور سویٹر کی بنائی کرتی ہوں، دستکاری کا شوق ہے۔,crochet_knitting;handicrafts
+U09,urdu,کپڑوں کی کٹائی اور ناپ لینا آتا ہے۔ ۲ سال سے یہ کام کر رہی ہوں۔,pattern_cutting;measurements
+U10,urdu,مجھے حساب کتاب رکھنا اور ریٹ طے کرنا آتا ہے۔,bookkeeping_basic;pricing_costing
+U11,urdu,میں سلائی سکھاتی ہوں اور لڑکیوں کو کڑھائی کی کلاسز دیتی ہوں۔,basic_stitching;teaching_training;hand_embroidery
+U13,urdu,میں کروشا اور دستکاری کرتی ہوں۔,crochet_knitting;handicrafts
+U12,urdu,موتیوں کا کام اور جیولری بنانا پسند ہے، اور واٹس ایپ پر آرڈرز لیتی ہوں۔,beadwork;smartphone_basics;customer_communication

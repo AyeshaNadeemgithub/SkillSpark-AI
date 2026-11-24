@@ -1,0 +1,7 @@
+# Palette: indigo (ajrak / indigo-dyed cloth) with a madder-red accent, plain white surfaces.
+[theme]
+primaryColor = "#2B3A8C"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF0F8"
+textColor = "#1A1D2E"
+font = "sans serif"

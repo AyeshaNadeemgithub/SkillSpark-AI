@@ -1,0 +1,16 @@
+opportunity_id,title,category,required_skills,min_experience_years,hours_per_week,needs_machine,needs_smartphone,startup_cost_pkr,avg_price_pkr,hours_per_task,monthly_cost_pkr,description
+O01,Ladies suit tailoring orders,tailoring,basic_stitching;machine_stitching;measurements;pattern_cutting;dress_stitching,1,25,1,0,0,1800,6,3000,Stitch ladies suits for neighbours and local boutiques.
+O02,Clothing alterations & repairs,tailoring,basic_stitching;machine_stitching;measurements;clothing_alterations,0,15,1,0,0,350,1,1000,"Resize, shorten and repair ready-made clothes."
+O03,Hand embroidery subcontract work,embroidery,hand_embroidery;finishing_pressing,1,20,0,0,2000,1500,8,1500,Hand-embroider panels and collars for boutiques.
+O04,Machine embroidery orders,embroidery,machine_embroidery;machine_stitching;fabric_knowledge,1,25,1,0,15000,2500,4,4000,Machine-embroidered fabric and suits for retailers.
+O05,Bridal wear specialist,bridal,bridal_wear;dress_stitching;hand_embroidery;measurements;pattern_cutting,3,30,1,0,5000,12000,40,8000,Custom bridal and wedding outfits with heavy embroidery.
+O06,Kids' wear production,tailoring,kids_wear;dress_stitching;machine_stitching;pattern_cutting,1,20,1,0,2000,900,3,2500,Frocks and kids' outfits in small batches.
+O07,Fall-pico & dupatta finishing,finishing,fall_pico;machine_stitching;finishing_pressing,0,12,1,0,3000,150,0.5,1000,"Quick finishing service for sarees, dupattas and shawls."
+O08,Handmade crafts online store,crafts,handicrafts;crochet_knitting;online_selling;product_photography,0,15,0,1,3000,700,3,2000,Sell handmade crafts through WhatsApp and social media.
+O09,Beadwork & accessories,crafts,beadwork;handicrafts;pricing_costing,0,12,0,0,2500,500,2,1500,Make and sell beaded jewellery and accessories.
+O10,Online boutique (WhatsApp / Instagram),online,dress_stitching;online_selling;social_media_marketing;product_photography;customer_communication,1,25,1,1,5000,2500,6,4500,Run a small online clothing brand with made-to-order stitching.
+O11,Neighbourhood tailoring trainer,training,teaching_training;basic_stitching;customer_communication,2,12,0,0,2000,2500,10,1500,Teach stitching to girls and women in small batches.
+O12,Crochet & knitwear orders,crafts,crochet_knitting;handicrafts;pricing_costing,0,15,0,0,2000,1200,12,1200,"Custom crochet items, baby sets and sweaters."
+O13,Pattern cutting service for tailors,tailoring,pattern_cutting;measurements;fabric_knowledge,1,15,0,0,1000,400,1,500,Cut fabric to pattern for busy tailors.
+O14,Home-based garment finishing & QC,finishing,finishing_pressing;basic_stitching;fabric_knowledge,0,20,0,0,2000,60,0.25,800,"Thread trimming, buttons and quality checks for small garment units."
+O15,Custom embroidered gifts online,embroidery,hand_embroidery;online_selling;product_photography;pricing_costing,1,15,0,1,3000,1800,6,2500,Personalised hand-embroidered gifts sold online.

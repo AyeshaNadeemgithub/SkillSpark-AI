@@ -1,0 +1,1043 @@
+{
+ "skills": [
+  {
+   "id": "basic_stitching",
+   "label_en": "Stitching / sewing",
+   "label_ur": "سلائی",
+   "category": "tailoring",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "stitching",
+     "sewing",
+     "hand stitching",
+     "hand sewing",
+     "stitch",
+     "sew",
+     "tailoring",
+     "basic stitching",
+     "hemming"
+    ],
+    "roman_ur": [
+     "silai",
+     "silaai",
+     "sillai",
+     "tanka",
+     "tanke",
+     "tankay",
+     "hath se silai",
+     "hath ki silai",
+     "silai karna"
+    ],
+    "ur": [
+     "سلائی",
+     "ٹانکا",
+     "ٹانکے",
+     "ہاتھ سے سلائی",
+     "ہاتھ کی سلائی",
+     "سلائی کرنا",
+     "سینا"
+    ]
+   }
+  },
+  {
+   "id": "machine_stitching",
+   "label_en": "Machine stitching",
+   "label_ur": "مشین کی سلائی",
+   "category": "tailoring",
+   "implies": [
+    "basic_stitching"
+   ],
+   "synonyms": {
+    "en": [
+     "sewing machine",
+     "machine stitching",
+     "machine sewing",
+     "stitching machine",
+     "machine work",
+     "industrial machine",
+     "overlock",
+     "juki",
+     "singer machine"
+    ],
+    "roman_ur": [
+     "silai machine",
+     "machine silai",
+     "machine par silai",
+     "machine pe silai",
+     "machine ki silai",
+     "machine ka kaam",
+     "overlock"
+    ],
+    "ur": [
+     "سلائی مشین",
+     "مشین سلائی",
+     "مشین پر سلائی",
+     "مشین کی سلائی",
+     "مشین کا کام",
+     "اوور لاک"
+    ]
+   }
+  },
+  {
+   "id": "measurements",
+   "label_en": "Taking measurements",
+   "label_ur": "ناپ لینا",
+   "category": "tailoring",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "measurements",
+     "measurement",
+     "taking measurements",
+     "take measurements",
+     "measuring",
+     "sizing",
+     "body measurements"
+    ],
+    "roman_ur": [
+     "naap",
+     "nap",
+     "naap lena",
+     "naap leni",
+     "naap lena aata",
+     "measurement",
+     "measurements"
+    ],
+    "ur": [
+     "ناپ",
+     "ناپ لینا",
+     "ناپ لینی",
+     "پیمائش"
+    ]
+   }
+  },
+  {
+   "id": "fabric_knowledge",
+   "label_en": "Fabric knowledge",
+   "label_ur": "کپڑے کی پہچان",
+   "category": "tailoring",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "fabric knowledge",
+     "fabric types",
+     "fabric selection",
+     "cloth knowledge",
+     "cloth selection",
+     "material selection"
+    ],
+    "roman_ur": [
+     "kapray ki pehchan",
+     "kapre ki pehchan",
+     "kapron ki pehchan",
+     "kapray ki samajh",
+     "fabric ki pehchan"
+    ],
+    "ur": [
+     "کپڑے کی پہچان",
+     "کپڑوں کی پہچان",
+     "کپڑے کی سمجھ",
+     "کپڑے کی قسمیں"
+    ]
+   }
+  },
+  {
+   "id": "pattern_cutting",
+   "label_en": "Pattern making / cutting",
+   "label_ur": "کٹائی",
+   "category": "tailoring",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "cutting",
+     "pattern cutting",
+     "pattern making",
+     "garment cutting",
+     "cloth cutting",
+     "patterns",
+     "drafting",
+     "paper pattern"
+    ],
+    "roman_ur": [
+     "kataai",
+     "katai",
+     "kutai",
+     "cutting",
+     "kapray ki katai",
+     "kapre ki katai",
+     "kapron ki katai",
+     "kaant chhaant",
+     "kat chhant",
+     "cutting karna",
+     "pattern banana"
+    ],
+    "ur": [
+     "کٹائی",
+     "کپڑے کی کٹائی",
+     "کپڑوں کی کٹائی",
+     "کٹنگ",
+     "کانٹ چھانٹ",
+     "پیٹرن"
+    ]
+   }
+  },
+  {
+   "id": "dress_stitching",
+   "label_en": "Garment / suit stitching",
+   "label_ur": "سوٹ کی سلائی",
+   "category": "tailoring",
+   "implies": [
+    "basic_stitching"
+   ],
+   "synonyms": {
+    "en": [
+     "dress stitching",
+     "suit stitching",
+     "ladies suits",
+     "ladies suit",
+     "ladies tailoring",
+     "ladies tailor",
+     "garment stitching",
+     "stitching suits",
+     "stitch suits",
+     "stitching dresses",
+     "dress making",
+     "dressmaking",
+     "tailor",
+     "custom clothing",
+     "boutique stitching",
+     "shalwar kameez",
+     "kurta stitching"
+    ],
+    "roman_ur": [
+     "ladies suit",
+     "ladies suits",
+     "suit silai",
+     "suit stitching",
+     "ladies silai",
+     "ladies tailor",
+     "dress silai",
+     "kapray silai",
+     "kapre silai",
+     "kapron ki silai",
+     "shalwar kameez",
+     "shalwar kameez silai",
+     "kurta silai",
+     "kameez silai",
+     "darzi",
+     "darzan",
+     "boutique silai"
+    ],
+    "ur": [
+     "لیڈیز سوٹ",
+     "سوٹ کی سلائی",
+     "کپڑوں کی سلائی",
+     "کپڑے سینا",
+     "کپڑے سلائی",
+     "شلوار قمیض",
+     "شلوار قمیض سلائی",
+     "قمیض کی سلائی",
+     "درزی",
+     "درزن",
+     "لیڈیز ٹیلر"
+    ]
+   }
+  },
+  {
+   "id": "clothing_alterations",
+   "label_en": "Clothing alterations & repair",
+   "label_ur": "کپڑوں کی مرمت",
+   "category": "tailoring",
+   "implies": [
+    "basic_stitching"
+   ],
+   "synonyms": {
+    "en": [
+     "alterations",
+     "alteration",
+     "clothing alterations",
+     "clothes alterations",
+     "altering clothes",
+     "repairing clothes",
+     "clothes repair",
+     "clothing repair",
+     "resizing",
+     "mending",
+     "fitting adjustments"
+    ],
+    "roman_ur": [
+     "alteration",
+     "alterations",
+     "marammat",
+     "maramat",
+     "kapray ki marammat",
+     "kapron ki marammat",
+     "kapre theek karna",
+     "fitting theek karna",
+     "chota bara karna"
+    ],
+    "ur": [
+     "مرمت",
+     "کپڑوں کی مرمت",
+     "کپڑے کی مرمت",
+     "الٹریشن",
+     "الٹریشنز",
+     "کپڑے ٹھیک کرنا",
+     "چھوٹا بڑا کرنا"
+    ]
+   }
+  },
+  {
+   "id": "fall_pico",
+   "label_en": "Fall & pico finishing",
+   "label_ur": "فال پیکو",
+   "category": "finishing",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "fall pico",
+     "fall and pico",
+     "pico",
+     "falls and pico",
+     "saree fall",
+     "dupatta hemming"
+    ],
+    "roman_ur": [
+     "fall pico",
+     "fall picko",
+     "fal piko",
+     "fall piku",
+     "pico",
+     "piko",
+     "dupatta pico",
+     "saree fall"
+    ],
+    "ur": [
+     "فال پیکو",
+     "پیکو",
+     "ساڑھی فال"
+    ]
+   }
+  },
+  {
+   "id": "finishing_pressing",
+   "label_en": "Finishing & pressing",
+   "label_ur": "فنشنگ اور استری",
+   "category": "finishing",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "finishing",
+     "ironing",
+     "pressing",
+     "thread cutting",
+     "buttons",
+     "button stitching",
+     "quality check",
+     "quality checking",
+     "final finishing",
+     "garment finishing",
+     "trimming"
+    ],
+    "roman_ur": [
+     "finishing",
+     "istri",
+     "istri karna",
+     "ironing",
+     "press karna",
+     "dhaga cutting",
+     "dhaga katna",
+     "button lagana",
+     "quality check",
+     "trimming"
+    ],
+    "ur": [
+     "فنشنگ",
+     "استری",
+     "استری کرنا",
+     "بٹن لگانا",
+     "دھاگے کاٹنا",
+     "کوالٹی چیک"
+    ]
+   }
+  },
+  {
+   "id": "hand_embroidery",
+   "label_en": "Hand embroidery",
+   "label_ur": "ہاتھ کی کڑھائی",
+   "category": "embroidery",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "embroidery",
+     "hand embroidery",
+     "hand embroidered",
+     "embroider",
+     "aari work",
+     "aari",
+     "zardozi",
+     "zari work",
+     "tilla",
+     "tilla work",
+     "thread work",
+     "thread embroidery",
+     "sindhi embroidery",
+     "sindhi work",
+     "mirror work",
+     "shisha work",
+     "cross stitch"
+    ],
+    "roman_ur": [
+     "kadhai",
+     "karhai",
+     "kadai",
+     "karahi",
+     "kadhaee",
+     "kadhai ka kaam",
+     "hath ki kadhai",
+     "hath se kadhai",
+     "hand kadhai",
+     "tilla kaam",
+     "tilla ka kaam",
+     "zardozi",
+     "aari ka kaam",
+     "aari kaam",
+     "dhaga kaam",
+     "dhaage ka kaam",
+     "sheesha kaam",
+     "sheesha work",
+     "sindhi kadhai"
+    ],
+    "ur": [
+     "کڑھائی",
+     "کڑہائی",
+     "ہاتھ کی کڑھائی",
+     "ہاتھ سے کڑھائی",
+     "آری کا کام",
+     "آری ورک",
+     "زردوزی",
+     "تلے کا کام",
+     "دھاگے کا کام",
+     "شیشے کا کام",
+     "سندھی کڑھائی"
+    ]
+   }
+  },
+  {
+   "id": "machine_embroidery",
+   "label_en": "Machine embroidery",
+   "label_ur": "مشین کڑھائی",
+   "category": "embroidery",
+   "implies": [
+    "machine_stitching"
+   ],
+   "synonyms": {
+    "en": [
+     "machine embroidery",
+     "computer embroidery",
+     "computerized embroidery",
+     "embroidery machine",
+     "digitizing",
+     "digital embroidery"
+    ],
+    "roman_ur": [
+     "machine kadhai",
+     "machine embroidery",
+     "computer kadhai",
+     "computer embroidery",
+     "computerized kadhai",
+     "embroidery machine",
+     "machine ki kadhai"
+    ],
+    "ur": [
+     "مشین کڑھائی",
+     "مشین کی کڑھائی",
+     "کمپیوٹر کڑھائی",
+     "کمپیوٹرائزڈ کڑھائی",
+     "مشین ایمبرائڈری"
+    ]
+   }
+  },
+  {
+   "id": "bridal_wear",
+   "label_en": "Bridal & wedding wear",
+   "label_ur": "برائیڈل ملبوسات",
+   "category": "tailoring",
+   "implies": [
+    "dress_stitching"
+   ],
+   "synonyms": {
+    "en": [
+     "bridal wear",
+     "bridal dress",
+     "bridal dresses",
+     "bridal stitching",
+     "bridal",
+     "wedding dress",
+     "wedding dresses",
+     "wedding wear",
+     "bridal outfits",
+     "lehenga",
+     "lehnga"
+    ],
+    "roman_ur": [
+     "dulhan ka jora",
+     "dulhan ke joray",
+     "dulhan ke kapray",
+     "dulhan dress",
+     "bridal",
+     "bridal jora",
+     "bridal dress",
+     "lehnga",
+     "lehenga",
+     "shadi ke joray",
+     "shadi ke kapray",
+     "shadi dress"
+    ],
+    "ur": [
+     "دلہن کا جوڑا",
+     "دلہن کے جوڑے",
+     "دلہن کے کپڑے",
+     "برائیڈل",
+     "برائیڈل ڈریس",
+     "لہنگا",
+     "شادی کے جوڑے",
+     "شادی کے کپڑے"
+    ]
+   }
+  },
+  {
+   "id": "kids_wear",
+   "label_en": "Kids' wear",
+   "label_ur": "بچوں کے کپڑے",
+   "category": "tailoring",
+   "implies": [
+    "dress_stitching"
+   ],
+   "synonyms": {
+    "en": [
+     "kids wear",
+     "kids clothes",
+     "children clothes",
+     "children's clothing",
+     "baby clothes",
+     "kids dresses",
+     "kids stitching",
+     "frocks",
+     "baby frocks"
+    ],
+    "roman_ur": [
+     "bachon ke kapray",
+     "bachon ke kapre",
+     "bachon ki silai",
+     "bachon ke frock",
+     "bachon ki dress",
+     "kids wear",
+     "baby frock",
+     "kids ki silai",
+     "frock"
+    ],
+    "ur": [
+     "بچوں کے کپڑے",
+     "بچوں کی سلائی",
+     "بچوں کے فراک",
+     "بچوں کی ڈریس",
+     "فراک"
+    ]
+   }
+  },
+  {
+   "id": "beadwork",
+   "label_en": "Beadwork & jewellery making",
+   "label_ur": "موتیوں کا کام",
+   "category": "crafts",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "beadwork",
+     "beading",
+     "bead work",
+     "beads",
+     "jewelry making",
+     "jewellery making",
+     "handmade jewelry",
+     "handmade jewellery",
+     "bead jewelry"
+    ],
+    "roman_ur": [
+     "moti ka kaam",
+     "moti kaam",
+     "motiyon ka kaam",
+     "jewelry banana",
+     "jewellery banana",
+     "zewar banana",
+     "mala banana",
+     "bead work"
+    ],
+    "ur": [
+     "موتیوں کا کام",
+     "موتی کا کام",
+     "موتیوں کی مالا",
+     "زیور بنانا",
+     "جیولری بنانا",
+     "بیڈز ورک"
+    ]
+   }
+  },
+  {
+   "id": "crochet_knitting",
+   "label_en": "Crochet & knitting",
+   "label_ur": "کروشیا اور بنائی",
+   "category": "crafts",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "crochet",
+     "crocheting",
+     "knitting",
+     "knit",
+     "sweater knitting",
+     "wool work",
+     "woolen",
+     "wool knitting",
+     "crochet work"
+    ],
+    "roman_ur": [
+     "crochet",
+     "crosha",
+     "kroshia",
+     "croshia",
+     "bunai",
+     "sweater bunai",
+     "sweater bunna",
+     "un ki bunai",
+     "oon ki bunai",
+     "oon ka kaam",
+     "sweater banana"
+    ],
+    "ur": [
+     "کروشیا",
+     "بنائی",
+     "سویٹر بنائی",
+     "اون کی بنائی",
+     "اون سے بنائی",
+     "سویٹر بنانا",
+     "سویٹر کی بنائی"
+    ]
+   }
+  },
+  {
+   "id": "handicrafts",
+   "label_en": "Handicrafts",
+   "label_ur": "دستکاری",
+   "category": "crafts",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "handicrafts",
+     "handicraft",
+     "handmade crafts",
+     "handmade items",
+     "handmade products",
+     "crafts",
+     "craft work",
+     "home crafts",
+     "macrame",
+     "decor items",
+     "handmade decor",
+     "paper crafts",
+     "handmade gifts",
+     "gift items"
+    ],
+    "roman_ur": [
+     "dastkari",
+     "dastkaari",
+     "dastakari",
+     "dastkari ka kaam",
+     "hath se bani cheezein",
+     "handmade cheezein",
+     "handmade samaan",
+     "handicraft",
+     "crafts",
+     "macrame",
+     "hath ka bana"
+    ],
+    "ur": [
+     "دستکاری",
+     "دست کاری",
+     "ہاتھ سے بنی چیزیں",
+     "ہینڈ میڈ",
+     "ہینڈی کرافٹ",
+     "ہینڈی کرافٹس"
+    ]
+   }
+  },
+  {
+   "id": "customer_communication",
+   "label_en": "Customer handling",
+   "label_ur": "گاہکوں سے بات چیت",
+   "category": "business",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "customer handling",
+     "dealing with customers",
+     "customer communication",
+     "talking to customers",
+     "customer service",
+     "client handling",
+     "order taking",
+     "taking orders",
+     "take orders",
+     "customer dealing"
+    ],
+    "roman_ur": [
+     "customer handling",
+     "customer se baat",
+     "gahak se baat",
+     "orders lena",
+     "order lena",
+     "customer dealing",
+     "clients se baat",
+     "order leti",
+     "orders leti",
+     "order leta",
+     "orders leta"
+    ],
+    "ur": [
+     "گاہکوں سے بات",
+     "گاہکوں سے نمٹنا",
+     "آرڈر لینا",
+     "آرڈرز لینا",
+     "آرڈر لیتی",
+     "آرڈرز لیتی",
+     "آرڈر لیتا",
+     "آرڈرز لیتا"
+    ]
+   }
+  },
+  {
+   "id": "pricing_costing",
+   "label_en": "Pricing & costing",
+   "label_ur": "قیمت طے کرنا",
+   "category": "business",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "pricing",
+     "costing",
+     "cost calculation",
+     "price setting",
+     "setting prices",
+     "set prices",
+     "decide prices",
+     "fix prices",
+     "fixing prices",
+     "price calculation",
+     "rate setting",
+     "fixing rates",
+     "estimating cost",
+     "quotation",
+     "quotations",
+     "making quotes"
+    ],
+    "roman_ur": [
+     "rate tay karna",
+     "rate fix karna",
+     "price tay karna",
+     "qeemat tay karna",
+     "qeemat lagana",
+     "rate lagana",
+     "costing",
+     "pricing"
+    ],
+    "ur": [
+     "قیمت طے کرنا",
+     "ریٹ طے کرنا",
+     "قیمت لگانا",
+     "ریٹ لگانا",
+     "لاگت کا حساب",
+     "کوسٹنگ"
+    ]
+   }
+  },
+  {
+   "id": "bookkeeping_basic",
+   "label_en": "Basic bookkeeping",
+   "label_ur": "حساب کتاب",
+   "category": "business",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "bookkeeping",
+     "book keeping",
+     "basic accounting",
+     "record keeping",
+     "keeping records",
+     "keep records",
+     "maintain records",
+     "maintaining accounts",
+     "ledger",
+     "cash book"
+    ],
+    "roman_ur": [
+     "hisab kitab",
+     "hisaab kitaab",
+     "hisab kitab rakhna",
+     "khata rakhna",
+     "hisab rakhna",
+     "ledger",
+     "record rakhna"
+    ],
+    "ur": [
+     "حساب کتاب",
+     "حساب کتاب رکھنا",
+     "کھاتہ رکھنا",
+     "ریکارڈ رکھنا",
+     "اکاؤنٹس رکھنا"
+    ]
+   }
+  },
+  {
+   "id": "smartphone_basics",
+   "label_en": "Smartphone & WhatsApp use",
+   "label_ur": "اسمارٹ فون کا استعمال",
+   "category": "digital",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "smartphone",
+     "smart phone",
+     "android phone",
+     "using smartphone",
+     "using phone",
+     "mobile phone use",
+     "whatsapp",
+     "mobile use",
+     "internet use",
+     "using internet"
+    ],
+    "roman_ur": [
+     "smartphone",
+     "smart phone",
+     "android phone",
+     "mobile chalana",
+     "mobile use karna",
+     "whatsapp chalana",
+     "whatsapp use",
+     "whatsapp",
+     "internet chalana",
+     "internet use karna"
+    ],
+    "ur": [
+     "اسمارٹ فون",
+     "سمارٹ فون",
+     "موبائل چلانا",
+     "واٹس ایپ",
+     "انٹرنیٹ چلانا"
+    ]
+   }
+  },
+  {
+   "id": "product_photography",
+   "label_en": "Product photography",
+   "label_ur": "پروڈکٹ فوٹوگرافی",
+   "category": "digital",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "photography",
+     "product photography",
+     "product photos",
+     "taking photos",
+     "taking product photos",
+     "photos of products",
+     "photo editing",
+     "taking pictures",
+     "product pictures",
+     "clicking pictures",
+     "mobile photography"
+    ],
+    "roman_ur": [
+     "photography",
+     "product photos",
+     "photos lena",
+     "tasveerain lena",
+     "tasveer lena",
+     "photo lena",
+     "product ki photo",
+     "product ki tasveer",
+     "pictures lena",
+     "tasveer khenchna"
+    ],
+    "ur": [
+     "فوٹوگرافی",
+     "تصویر لینا",
+     "تصاویر لینا",
+     "پروڈکٹ کی تصویر",
+     "فوٹو لینا",
+     "تصویر کھینچنا"
+    ]
+   }
+  },
+  {
+   "id": "online_selling",
+   "label_en": "Online selling",
+   "label_ur": "آن لائن فروخت",
+   "category": "digital",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "online selling",
+     "selling online",
+     "online business",
+     "online store",
+     "online shop",
+     "online orders",
+     "sell online",
+     "e-commerce",
+     "ecommerce",
+     "daraz",
+     "selling on facebook",
+     "selling on instagram",
+     "whatsapp business",
+     "selling through whatsapp",
+     "online boutique",
+     "home business online"
+    ],
+    "roman_ur": [
+     "online selling",
+     "online bechna",
+     "online bechti",
+     "online bechta",
+     "online bech",
+     "online sale",
+     "online business",
+     "online dukan",
+     "online store",
+     "online orders",
+     "daraz",
+     "whatsapp business",
+     "whatsapp par bechna",
+     "instagram par bechna",
+     "facebook par bechna",
+     "online kaam"
+    ],
+    "ur": [
+     "آن لائن بیچنا",
+     "آن لائن بیچتی",
+     "آن لائن بیچتا",
+     "آن لائن فروخت",
+     "آن لائن کاروبار",
+     "آن لائن دکان",
+     "آن لائن آرڈرز",
+     "واٹس ایپ پر بیچنا",
+     "انسٹاگرام پر بیچنا",
+     "آن لائن سیل"
+    ]
+   }
+  },
+  {
+   "id": "social_media_marketing",
+   "label_en": "Social media marketing",
+   "label_ur": "سوشل میڈیا مارکیٹنگ",
+   "category": "digital",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "social media",
+     "social media marketing",
+     "facebook page",
+     "instagram page",
+     "instagram",
+     "facebook",
+     "tiktok",
+     "tik tok",
+     "posting on social media",
+     "posting on instagram",
+     "marketing",
+     "advertising",
+     "ads",
+     "promoting products",
+     "page management",
+     "content creation",
+     "digital marketing"
+    ],
+    "roman_ur": [
+     "social media",
+     "social media marketing",
+     "instagram page",
+     "facebook page",
+     "instagram",
+     "facebook",
+     "tiktok",
+     "marketing",
+     "ads lagana",
+     "ad lagana",
+     "promotion",
+     "page chalana"
+    ],
+    "ur": [
+     "سوشل میڈیا",
+     "سوشل میڈیا مارکیٹنگ",
+     "فیس بک پیج",
+     "انسٹاگرام پیج",
+     "انسٹاگرام",
+     "فیس بک",
+     "مارکیٹنگ",
+     "اشتہار",
+     "پیج چلانا",
+     "ٹک ٹاک"
+    ]
+   }
+  },
+  {
+   "id": "teaching_training",
+   "label_en": "Teaching / training others",
+   "label_ur": "سکھانا",
+   "category": "business",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "teaching",
+     "teach",
+     "training others",
+     "tutor",
+     "tutoring",
+     "running classes",
+     "classes",
+     "vocational training",
+     "giving lessons",
+     "coaching",
+     "teaching girls"
+    ],
+    "roman_ur": [
+     "sikhana",
+     "sikhati",
+     "sikhata",
+     "sikhaoon",
+     "classes",
+     "ustani",
+     "ustaani",
+     "training deti",
+     "training dena",
+     "tuition",
+     "tution",
+     "course karwana",
+     "course karati"
+    ],
+    "ur": [
+     "سکھانا",
+     "سکھاتی",
+     "سکھاتا",
+     "کلاسز",
+     "ٹریننگ دینا",
+     "ٹیوشن",
+     "کورس کروانا",
+     "استانی"
+    ]
+   }
+  }
+ ]
+}

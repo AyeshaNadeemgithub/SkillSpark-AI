@@ -1,0 +1,189 @@
+{
+ "related_discount": 0.2,
+ "skills": {
+  "basic_stitching": {
+   "hours": 15,
+   "prereqs": [],
+   "related": [
+    "crochet_knitting"
+   ]
+  },
+  "machine_stitching": {
+   "hours": 30,
+   "prereqs": [
+    "basic_stitching"
+   ],
+   "related": []
+  },
+  "measurements": {
+   "hours": 8,
+   "prereqs": [],
+   "related": []
+  },
+  "fabric_knowledge": {
+   "hours": 10,
+   "prereqs": [],
+   "related": []
+  },
+  "pattern_cutting": {
+   "hours": 25,
+   "prereqs": [
+    "measurements",
+    "fabric_knowledge"
+   ],
+   "related": []
+  },
+  "dress_stitching": {
+   "hours": 40,
+   "prereqs": [
+    "machine_stitching",
+    "pattern_cutting"
+   ],
+   "related": [
+    "kids_wear",
+    "clothing_alterations"
+   ]
+  },
+  "clothing_alterations": {
+   "hours": 20,
+   "prereqs": [
+    "machine_stitching",
+    "measurements"
+   ],
+   "related": [
+    "dress_stitching"
+   ]
+  },
+  "fall_pico": {
+   "hours": 10,
+   "prereqs": [
+    "machine_stitching"
+   ],
+   "related": []
+  },
+  "finishing_pressing": {
+   "hours": 8,
+   "prereqs": [
+    "basic_stitching"
+   ],
+   "related": []
+  },
+  "hand_embroidery": {
+   "hours": 30,
+   "prereqs": [
+    "basic_stitching"
+   ],
+   "related": [
+    "beadwork",
+    "machine_embroidery"
+   ]
+  },
+  "machine_embroidery": {
+   "hours": 35,
+   "prereqs": [
+    "machine_stitching"
+   ],
+   "related": [
+    "hand_embroidery"
+   ]
+  },
+  "bridal_wear": {
+   "hours": 60,
+   "prereqs": [
+    "dress_stitching",
+    "hand_embroidery"
+   ],
+   "related": [
+    "kids_wear"
+   ]
+  },
+  "kids_wear": {
+   "hours": 25,
+   "prereqs": [
+    "dress_stitching"
+   ],
+   "related": [
+    "clothing_alterations"
+   ]
+  },
+  "beadwork": {
+   "hours": 20,
+   "prereqs": [
+    "basic_stitching"
+   ],
+   "related": [
+    "hand_embroidery",
+    "handicrafts"
+   ]
+  },
+  "crochet_knitting": {
+   "hours": 25,
+   "prereqs": [],
+   "related": [
+    "handicrafts",
+    "basic_stitching"
+   ]
+  },
+  "handicrafts": {
+   "hours": 15,
+   "prereqs": [],
+   "related": [
+    "crochet_knitting",
+    "beadwork"
+   ]
+  },
+  "customer_communication": {
+   "hours": 6,
+   "prereqs": [],
+   "related": []
+  },
+  "pricing_costing": {
+   "hours": 10,
+   "prereqs": [],
+   "related": []
+  },
+  "bookkeeping_basic": {
+   "hours": 12,
+   "prereqs": [
+    "pricing_costing"
+   ],
+   "related": []
+  },
+  "smartphone_basics": {
+   "hours": 5,
+   "prereqs": [],
+   "related": []
+  },
+  "product_photography": {
+   "hours": 8,
+   "prereqs": [
+    "smartphone_basics"
+   ],
+   "related": []
+  },
+  "online_selling": {
+   "hours": 15,
+   "prereqs": [
+    "smartphone_basics",
+    "customer_communication",
+    "pricing_costing"
+   ],
+   "related": []
+  },
+  "social_media_marketing": {
+   "hours": 12,
+   "prereqs": [
+    "smartphone_basics",
+    "product_photography"
+   ],
+   "related": []
+  },
+  "teaching_training": {
+   "hours": 20,
+   "prereqs": [
+    "customer_communication"
+   ],
+   "related": []
+  }
+ }
+}
