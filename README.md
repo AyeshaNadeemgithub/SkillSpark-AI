@@ -12,16 +12,16 @@ The platform helps users identify their skills, discover relevant work opportuni
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 SkillSpark AI combines four AI techniques to provide personalized livelihood guidance.
 
 | Module | AI Technique | Functionality |
 |---|---|---|
-| 🔍 Skill Discovery | NLP + Rule-Based Matching | Identifies skills from user descriptions in Urdu, Roman Urdu, and English. |
-| 💼 Opportunity Recommendation | K-Nearest Neighbours (KNN) | Recommends relevant earning opportunities based on identified skills. |
-| 🗺️ Learning Pathway | A* Search Algorithm | Finds a suitable learning path using a skill-prerequisite graph. |
-| 💰 Income Estimation | Linear Regression | Estimates potential monthly income based on relevant input features. |
+|  Skill Discovery | NLP + Rule-Based Matching | Identifies skills from user descriptions in Urdu, Roman Urdu, and English. |
+|  Opportunity Recommendation | K-Nearest Neighbours (KNN) | Recommends relevant earning opportunities based on identified skills. |
+|  Learning Pathway | A* Search Algorithm | Finds a suitable learning path using a skill-prerequisite graph. |
+|  Income Estimation | Linear Regression | Estimates potential monthly income based on relevant input features. |
 
 ### How It Works
 
@@ -33,7 +33,7 @@ SkillSpark AI combines four AI techniques to provide personalized livelihood gui
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 - **Programming Language:** Python 3.10+
 - **Frontend:** Streamlit
@@ -45,7 +45,7 @@ SkillSpark AI combines four AI techniques to provide personalized livelihood gui
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 Follow these instructions to run SkillSpark AI locally.
 
@@ -96,7 +96,7 @@ The application will open in your default browser.
 
 ---
 
-## 🧪 Testing & Evaluation
+##  Testing & Evaluation
 
 SkillSpark AI includes a test suite and separate evaluation scripts for its four AI modules.
 
@@ -130,7 +130,7 @@ python -m evaluation.eval_income
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 SkillSpark-AI/
@@ -190,7 +190,7 @@ SkillSpark-AI/
 
 ---
 
-## 📊 Dataset Overview
+##  Dataset Overview
 
 The project uses locally maintained datasets to support its AI modules.
 
@@ -211,7 +211,7 @@ python scripts/generate_earnings.py
 
 ---
 
-## ⚠️ Limitations & Considerations
+##  Limitations & Considerations
 
 SkillSpark AI is an academic prototype. Its results should be interpreted with the following limitations in mind:
 
