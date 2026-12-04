@@ -23,6 +23,10 @@ def evaluate(verbose: bool = True) -> dict:
         print("\nCoefficients:\n", m.coefficients().round(2).to_string(index=False))
         base = np.mean(np.abs(df[TARGET] - df[TARGET].mean()))
         print(f"\nBaseline (always predict the mean) MAE = {base:,.0f} PKR  vs model MAE = {m.metrics['MAE']:,.0f} PKR")
+        print(f"80% range: +/-{m.metrics['RANGE_PCT']:.1%} of the estimate (80th percentile of out-of-fold relative "
+              f"errors on the training rows); contains the true value in {m.metrics['range_coverage']:.1%} of test "
+              f"rows (a fixed +/-Rs range built the same way: {m.metrics['fixed_range_coverage']:.1%}, too wide for "
+              f"small incomes and too narrow for large ones).")
     return {**m.metrics, "cv_r2_mean": float(cv_r2.mean())}
 
 
