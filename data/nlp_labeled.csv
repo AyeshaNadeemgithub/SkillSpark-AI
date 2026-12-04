@@ -2,7 +2,7 @@ id,language,text,gold_skills
 E01,english,I have been stitching ladies suits at home for 5 years and I can take measurements and do clothing alterations.,basic_stitching;dress_stitching;measurements;clothing_alterations
 E02,english,"I do hand embroidery, aari work and bead work. I work about 20 hours a week.",hand_embroidery;beadwork
 E03,english,I know machine embroidery and use a sewing machine daily. I also teach stitching classes to girls in my area.,machine_embroidery;machine_stitching;basic_stitching;teaching_training
-E04,english,I make crochet items and handmade gifts and sell them on Instagram and WhatsApp.,crochet_knitting;handicrafts;social_media_marketing;smartphone_basics
+E04,english,I make crochet items and handmade gifts and sell them on Instagram and WhatsApp.,crochet_knitting;handicrafts;social_media_marketing;smartphone_basics;online_selling
 E05,english,I can sew but I cannot do embroidery.,basic_stitching
 E06,english,I stitch bridal dresses and lehenga and take orders from customers by phone.,basic_stitching;bridal_wear;dress_stitching;customer_communication
 E07,english,Experienced in pattern cutting and fabric selection. I also do finishing and ironing of garments. 3 years experience.,pattern_cutting;fabric_knowledge;finishing_pressing
@@ -40,3 +40,6 @@ U10,urdu,مجھے حساب کتاب رکھنا اور ریٹ طے کرنا آت�
 U11,urdu,میں سلائی سکھاتی ہوں اور لڑکیوں کو کڑھائی کی کلاسز دیتی ہوں۔,basic_stitching;teaching_training;hand_embroidery
 U13,urdu,میں کروشا اور دستکاری کرتی ہوں۔,crochet_knitting;handicrafts
 U12,urdu,موتیوں کا کام اور جیولری بنانا پسند ہے، اور واٹس ایپ پر آرڈرز لیتی ہوں۔,beadwork;smartphone_basics;customer_communication
+E15,english,I cook at home and make lunch boxes for office workers.,cooking
+R15,roman_urdu,Main ghar par khana banati hoon aur tiffin lagati hoon.,cooking
+U14,urdu,میں گھر پر کھانا پکاتی ہوں اور ٹفن کے آرڈر لیتی ہوں۔,cooking;customer_communication
