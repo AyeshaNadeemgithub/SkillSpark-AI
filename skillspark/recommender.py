@@ -17,7 +17,7 @@ import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 
 from .config import KNN_WEIGHTS
-from .data_loader import load_opportunities, load_vocab, skill_label
+from .data_loader import load_graph_spec, load_opportunities, load_vocab, skill_label
 from .schema import Recommendation, UserProfile
 
 
@@ -30,6 +30,11 @@ class OpportunityRecommender:
         self.S = len(self.skill_ids)
         self.weights = weights or KNN_WEIGHTS
         assert abs(sum(self.weights.values()) - 1.0) < 1e-9, "KNN weights must sum to 1"
+        # Skill weight = hours needed to learn it (data/skill_graph.json). Missing "bridal wear" (60 h) is a much
+        # bigger gap than missing "taking measurements" (8 h); counting every skill as 1 ranked a 3-skill trainer
+        # job above the bridal job for an experienced bridal tailor (BUG-01).
+        spec = load_graph_spec()["skills"]
+        self.skill_weight = np.array([float(spec[s]["hours"]) if s in spec else 1.0 for s in self.skill_ids])
         self.X = np.vstack([self._opportunity_vector(r) for r in self.opps.itertuples()])
         self.nn = NearestNeighbors(n_neighbors=len(self.opps), algorithm="brute", metric=self._distance)
         self.nn.fit(self.X)
@@ -53,10 +58,11 @@ class OpportunityRecommender:
     # ------------------------------------------------------------------ suitability distance
     def _distance(self, u: np.ndarray, o: np.ndarray) -> float:
         S, w = self.S, self.weights
-        required, have = o[:S].sum(), u[:S].sum()
-        overlap = float(np.dot(u[:S], o[:S]))
-        missing = 1 - overlap / required if required else 0.0          # share of required skills the user lacks
-        unused = 1 - overlap / have if have else 1.0                   # share of the user's skills this job ignores
+        wt = self.skill_weight
+        required, have = float(np.dot(o[:S], wt)), float(np.dot(u[:S], wt))
+        overlap = float(np.dot(u[:S] * o[:S], wt))
+        missing = 1 - overlap / required if required else 0.0          # share of required learning hours the user lacks
+        unused = 1 - overlap / have if have else 1.0                   # share of the user's skill hours this job ignores
         d_skill = 0.75 * missing + 0.25 * unused
         d_exp = min(1.0, max(0.0, o[S] - u[S]) / 5.0)
         d_hours = min(1.0, max(0.0, o[S + 1] - u[S + 1]) / max(o[S + 1], 1.0))
