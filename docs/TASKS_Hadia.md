@@ -39,11 +39,11 @@ not that the real world is this predictable. Improving this honestly is your mos
 12. Help Ayesha extend `users_sample.csv` to 30+ users with human-judged relevant opportunities.
 
 ## Definition of done
-- [ ] Real (or clearly labelled synthetic) data, with a short data-collection description
-- [ ] Model comparison table (features and models) with MAE, MSE, R² and cross-validation
-- [ ] Correlation matrix, residual plot, sensitivity plot for the report
-- [ ] 10 scenario tests + bug list; `python -m pytest -q` passes
-- [ ] Commits on your branch, merged by pull request
+- [x] Real (or clearly labelled synthetic) data, with a short data-collection description: synthetic, labelled everywhere; survey plan in `docs/SURVEY_earnings.md` (survey itself **not done**)
+- [x] Model comparison table (features and models) with MAE, MSE, R² and cross-validation
+- [x] Correlation matrix, residual plot, sensitivity plot for the report
+- [x] 10 scenario tests + bug list; `python -m pytest -q` passes (90 passed, 1 expected failure BUG-12)
+- [ ] Commits on your branch, merged by pull request: pushed to branch `hadia/income-data`; pull request into `main` still to open and merge
 
 ## Questions you should be able to answer in the viva
 - What is the target, and what are the features? Why did we add `revenue_est`?
@@ -51,3 +51,8 @@ not that the real world is this predictable. Improving this honestly is your mos
 - Why is the `hours_per_week` coefficient negative? Is that a bug?
 - What is the difference between the 80% range in the app and a guarantee?
 - What is the risk of training and testing on data that came from the same generator?
+
+## Status, 4 Dec 2026
+- Task 5: 13 opportunities added (O18–O30, 30 in total). Prices still need a local check.
+- Task 12: users extended to 32. Labels for S14–S32 were drafted by the AI assistant and **need team review**.
+- Viva notes: `docs/VIVA_Hadia.md`.
