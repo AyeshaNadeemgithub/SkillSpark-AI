@@ -14,3 +14,18 @@ O12,Crochet & knitwear orders,crafts,crochet_knitting;handicrafts;pricing_costin
 O13,Pattern cutting service for tailors,tailoring,pattern_cutting;measurements;fabric_knowledge,1,15,0,0,1000,400,1,500,Cut fabric to pattern for busy tailors.
 O14,Home-based garment finishing & QC,finishing,finishing_pressing;basic_stitching;fabric_knowledge,0,20,0,0,2000,60,0.25,800,"Thread trimming, buttons and quality checks for small garment units."
 O15,Custom embroidered gifts online,embroidery,hand_embroidery;online_selling;product_photography;pricing_costing,1,15,0,1,3000,1800,6,2500,Personalised hand-embroidered gifts sold online.
+O16,Home tiffin & lunch-box service,food,cooking;pricing_costing;customer_communication,0,25,0,0,5000,300,0.5,15000,Cook daily lunch boxes for office workers and students nearby.
+O17,Homemade food orders online,food,cooking;online_selling;product_photography;pricing_costing,0,15,0,1,5000,1500,3,8000,"Frozen items, sweets and party food ordered through WhatsApp and Instagram."
+O18,School uniform stitching,tailoring,basic_stitching;machine_stitching;measurements;dress_stitching,1,25,1,0,0,1200,4,3000,Stitch school uniforms in bulk before each new school term.
+O19,Gents shalwar kameez stitching,tailoring,machine_stitching;measurements;pattern_cutting;dress_stitching,2,25,1,0,0,1500,5,2500,Stitch men's shalwar kameez to measurement for local customers.
+O20,Ralli quilts & patchwork,crafts,basic_stitching;handicrafts;fabric_knowledge,0,15,0,0,1500,6000,40,2500,Hand-stitched ralli quilts and patchwork covers sold to shops and visitors.
+O21,Cushion covers & home linen,tailoring,basic_stitching;machine_stitching;measurements;fabric_knowledge,0,15,1,0,2000,600,1.5,2000,"Cushion covers, table runners and bedsheets stitched to order."
+O22,Wedding favours & gift packing,crafts,handicrafts;pricing_costing;customer_communication,0,10,0,0,3000,2500,5,3000,Decorated mehndi favours and gift baskets for weddings and events.
+O23,Embroidered necklines (gala work) for shops,embroidery,hand_embroidery;beadwork;finishing_pressing,1,20,0,0,2000,800,4,1200,Hand-embellished necklines and sleeves supplied to clothing shops.
+O24,Online stitching classes,training,teaching_training;dress_stitching;smartphone_basics;product_photography;social_media_marketing,3,10,1,1,5000,1500,4,1500,Teach stitching by video and WhatsApp groups for a monthly fee per student.
+O25,Bridal dupatta embellishment,embroidery,hand_embroidery;beadwork;finishing_pressing;pricing_costing,2,20,0,0,3000,5000,20,3000,"Stones, beads and borders added to bridal and party dupattas."
+O26,Home-baked cakes & bakery orders,food,cooking;pricing_costing;customer_communication;product_photography,1,15,0,1,10000,1800,3,9000,Cakes and baked goods to order for birthdays and events.
+O27,Pickles & masala packing,food,cooking;pricing_costing;bookkeeping_basic,0,12,0,0,4000,600,1.5,5000,"Homemade pickles, chutneys and spice mixes packed in jars for local shops."
+O28,Social media helper for boutiques,online,social_media_marketing;product_photography;online_selling;customer_communication,1,15,0,1,0,8000,20,1000,Photograph and post products for small boutiques on a monthly fee.
+O29,Crochet baby items sold online,crafts,crochet_knitting;online_selling;product_photography,1,15,0,1,2000,1500,8,1500,"Crochet baby sets, booties and toys sold through Instagram and WhatsApp."
+O30,Order bookkeeping for small boutiques,online,bookkeeping_basic;pricing_costing;customer_communication;smartphone_basics,1,10,0,1,0,5000,12,500,Keep order and payment records for small home businesses on a monthly fee.
