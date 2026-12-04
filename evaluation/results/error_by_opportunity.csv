@@ -1,0 +1,31 @@
+opportunity_id,title,rows,mean_income,MAE,bias,MAE_pct_of_income
+O16,Home tiffin & lunch-box service,61,33207.2,4353.7,605.1,13.1
+O17,Homemade food orders online,53,36765.5,4313.5,-588.1,11.7
+O04,Machine embroidery orders,49,50021.4,4187.7,-640.4,8.4
+O26,Home-baked cakes & bakery orders,46,35923.9,4145.5,45.2,11.5
+O21,Cushion covers & home linen,40,29906.5,3205.2,331.8,10.7
+O30,Order bookkeeping for small boutiques,49,36018.4,3201.3,-685.5,8.9
+O13,Pattern cutting service for tailors,38,31076.3,3108.9,-1282.7,10.0
+O22,Wedding favours & gift packing,52,35756.5,3076.2,-72.5,8.6
+O28,Social media helper for boutiques,52,30038.3,2673.9,699.0,8.9
+O02,Clothing alterations & repairs,52,28021.2,2611.7,-155.3,9.3
+O10,Online boutique (WhatsApp / Instagram),47,27102.1,2602.2,-690.9,9.6
+O24,Online stitching classes,44,28123.4,2494.0,-311.5,8.9
+O19,Gents shalwar kameez stitching,50,20994.2,2462.4,-226.3,11.7
+O15,Custom embroidered gifts online,36,22871.4,2448.5,-793.5,10.7
+O09,Beadwork & accessories,42,20417.1,2364.5,-264.1,11.6
+O18,School uniform stitching,42,20480.0,2331.1,-516.8,11.4
+O01,Ladies suit tailoring orders,42,22268.8,2307.6,514.4,10.4
+O05,Bridal wear specialist,48,17106.7,2247.8,-80.0,13.1
+O08,Handmade crafts online store,53,17461.9,2235.7,-296.6,12.8
+O07,Fall-pico & dupatta finishing,34,23847.1,2219.9,231.0,9.3
+O25,Bridal dupatta embellishment,50,20138.6,2129.0,195.5,10.6
+O27,Pickles & masala packing,43,26400.9,2044.9,770.8,7.7
+O06,Kids' wear production,58,22084.1,1990.4,826.6,9.0
+O11,Neighbourhood tailoring trainer,54,20508.1,1850.3,519.8,9.0
+O23,Embroidered necklines (gala work) for shops,44,15466.8,1613.6,56.1,10.4
+O29,Crochet baby items sold online,54,14703.9,1477.8,274.1,10.1
+O14,Home-based garment finishing & QC,53,18311.5,1474.1,303.4,8.1
+O03,Hand embroidery subcontract work,54,14734.1,1340.3,199.7,9.1
+O20,Ralli quilts & patchwork,56,11338.9,1293.0,-31.6,11.4
+O12,Crochet & knitwear orders,44,7234.5,706.4,133.6,9.8
