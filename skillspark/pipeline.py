@@ -19,7 +19,7 @@ class SkillSparkPipeline:
         self.extractor = SkillExtractor(self.vocab)
         self.recommender = OpportunityRecommender(self.opportunities.reset_index(drop=True))
         self.graph = SkillGraph()
-        self.income_model = IncomeModel()
+        self.income_model = IncomeModel.load_or_train()
 
     # Module 1 ---------------------------------------------------------------
     def analyse_text(self, text: str) -> ExtractionResult:
@@ -43,5 +43,7 @@ class SkillSparkPipeline:
         return self.graph.plan(set(profile.skills), opportunity_id, required)
 
     # Module 4 ---------------------------------------------------------------
-    def estimate_income(self, profile: UserProfile, opportunity_id: str) -> IncomeEstimate:
-        return self.income_model.estimate(profile, self.opportunities.loc[opportunity_id])
+    def estimate_income(self, profile: UserProfile, opportunity_id: str, tasks_per_month: float | None = None,
+                        avg_price: float | None = None, monthly_cost: float | None = None) -> IncomeEstimate:
+        return self.income_model.estimate(profile, self.opportunities.loc[opportunity_id],
+                                          tasks_per_month, avg_price, monthly_cost)

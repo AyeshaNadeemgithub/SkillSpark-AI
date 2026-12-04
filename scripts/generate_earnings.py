@@ -12,7 +12,8 @@ from skillspark.config import DATA_DIR, WEEKS_PER_MONTH
 from skillspark.data_loader import load_opportunities
 
 
-def generate(n_rows: int = 720, seed: int = 42) -> pd.DataFrame:
+def generate(n_rows: int = 1440, seed: int = 42) -> pd.DataFrame:
+    """Rows are spread at random over all opportunities (1440 = about 48 per opportunity for 30)."""
     rng = np.random.default_rng(seed)
     opps = load_opportunities()
     rows = []
@@ -36,6 +37,6 @@ def generate(n_rows: int = 720, seed: int = 42) -> pd.DataFrame:
 
 if __name__ == "__main__":
     df = generate()
-    df.to_csv(DATA_DIR / "earnings.csv", index=False)
+    df.to_csv(DATA_DIR / "earnings.csv", index=False, lineterminator="\n")
     print(f"Wrote {len(df)} rows to {DATA_DIR / 'earnings.csv'}")
     print(df.describe().round(1))

@@ -68,6 +68,20 @@ HOUR_UNITS = _norm_set("hour|hours|hr|hrs|ghante|ghanta|ghantay|گھنٹے|گھ�
 DAY_WORDS = _norm_set("day|daily|roz|rozana|din|روز|روزانہ|دن")
 WEEK_WORDS = _norm_set("week|weekly|hafta|haftay|hafte|ہفتہ|ہفتے")
 
+# Customer context: "I cut patterns FOR TAILORS" names the customer, not the user's skill (BUG-04).
+# A person-noun skill phrase directly after "for/to" or directly before "ke liye / کے لیے" is ignored.
+PERSON_NOUNS = _norm_set("tailor|tailors|ladies tailor|darzi|darzan|درزی|درزن|لیڈیز ٹیلر|boutique|boutiques")
+CUSTOMER_BEFORE = _norm_set("for|to")
+CUSTOMER_AFTER = [normalize_text("ke liye"), normalize_text("کے لیے"), normalize_text("ko")]
+
+# Selling rule (BUG-03): a selling verb near a platform word => online_selling,
+# e.g. "sell them on Instagram", "واٹس ایپ پر بیچتی ہوں". Window = SELL_WINDOW tokens either side.
+SELL_WORDS = _norm_set("sell|sells|selling|sold|bechti|bechta|bechte|bechna|bech|bechti hoon|"
+                       "بیچتی|بیچتا|بیچتے|بیچنا|بیچ|فروخت")
+PLATFORM_WORDS = _norm_set("online|instagram|insta|facebook|fb|whatsapp|daraz|tiktok|"
+                           "آن|انسٹاگرام|فیس|واٹس|دراز|ٹک")
+SELL_WINDOW = 5
+
 ROMAN_URDU_MARKERS = _norm_set(
     "main|mein|mujhe|hai|hain|hoon|hun|karti|karta|aati|aata|kaam|ka|ki|ke|aur|bhi|se|par|pe|ko|"
     "nahi|silai|kadhai|saal|ghante|bachon|apni|ghar|lekin|roz|leti|deti|banati")
@@ -131,6 +145,9 @@ class SkillExtractor:
         skill = self.phrase_to_skill.get(gram)
         if skill:
             return skill, gram, 1.0, "exact"
+        singular = self._singular(gram)                   # English plurals: "fabrics" -> "fabric"
+        if singular != gram and singular in self.phrase_to_skill:
+            return self.phrase_to_skill[singular], gram, 1.0, "exact"
         if not self.fuzzy or len(gram) < FUZZY_MIN_LENGTH:
             return None
         best = None
@@ -145,6 +162,35 @@ class SkillExtractor:
                 best = (ratio, phrase)
         if best:
             return self.phrase_to_skill[best[1]], best[1], round(best[0], 2), "fuzzy"
+        return None
+
+    @staticmethod
+    def _singular(gram: str) -> str:
+        """Strip a plural 's' from Latin words of 4+ letters (not 'ss'): 'photos' -> 'photo'."""
+        return " ".join(t[:-1] if re.fullmatch(r"[a-z]{3,}s", t) and not t.endswith("ss") else t
+                        for t in gram.split())
+
+    @staticmethod
+    def _is_customer_context(tokens: list[str], i: int, n: int, gram: str) -> bool:
+        if gram not in PERSON_NOUNS and SkillExtractor._singular(gram) not in PERSON_NOUNS:
+            return False
+        if i > 0 and tokens[i - 1] in CUSTOMER_BEFORE:
+            return True
+        after = " ".join(tokens[i + n:i + n + 2])
+        return any(after.startswith(c) for c in CUSTOMER_AFTER)
+
+    @staticmethod
+    def _sells_online(tokens: list[str]) -> str | None:
+        """Return the matched text if a (non-negated) selling verb appears near a platform word."""
+        for i, tok in enumerate(tokens):
+            if tok not in SELL_WORDS:
+                continue
+            if set(tokens[max(0, i - 2):i]) & NEG_BEFORE or set(tokens[i + 1:i + 3]) & NEG_AFTER:
+                continue
+            window = tokens[max(0, i - SELL_WINDOW): i + SELL_WINDOW + 1]
+            platform = next((w for w in window if w in PLATFORM_WORDS), None)
+            if platform:
+                return f"{tok} ... {platform}"
         return None
 
     @staticmethod
@@ -178,7 +224,9 @@ class SkillExtractor:
                 skill, phrase, conf, method = found
                 for j in range(i, i + n):
                     used[j] = True
-                neg = bool(set(tokens[i + n:i + n + 2]) & NEG_AFTER) or bool(set(tokens[max(0, i - 2):i]) & NEG_BEFORE)
+                if self._is_customer_context(tokens, i, n, gram):
+                    continue
+                neg = bool(set(tokens[i + n:i + n + 2]) & NEG_AFTER) or bool(set(tokens[max(0, i - 3):i]) & NEG_BEFORE)
                 hits.append((i, SkillMatch(skill, gram, conf, method, negated=neg)))
 
         hits.sort(key=lambda h: h[0])
@@ -189,6 +237,10 @@ class SkillExtractor:
             if m.skill_id not in bucket or m.confidence > bucket[m.skill_id].confidence:
                 bucket[m.skill_id] = m
         negative = {k: v for k, v in negative.items() if k not in positive}   # a positive mention wins
+
+        sold = self._sells_online(tokens)
+        if sold and "online_selling" not in positive and "online_selling" not in negative and "online_selling" in self.vocab:
+            positive["online_selling"] = SkillMatch("online_selling", sold, RULE_CONFIDENCE, "rule")
 
         matches = list(positive.values()) + self._apply_rules(positive, set(negative))
         years, hours = extract_numbers(tokens)

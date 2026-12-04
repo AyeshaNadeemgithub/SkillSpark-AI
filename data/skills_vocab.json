@@ -125,7 +125,10 @@
      "fabric selection",
      "cloth knowledge",
      "cloth selection",
-     "material selection"
+     "material selection",
+     "fabric",
+     "fabrics",
+     "different fabrics"
     ],
     "roman_ur": [
      "kapray ki pehchan",
@@ -170,7 +173,11 @@
      "kaant chhaant",
      "kat chhant",
      "cutting karna",
-     "pattern banana"
+     "pattern banana",
+     "kapra kaatna",
+     "kapra kaatti",
+     "kapra katna",
+     "kapre kaatna"
     ],
     "ur": [
      "کٹائی",
@@ -208,7 +215,12 @@
      "custom clothing",
      "boutique stitching",
      "shalwar kameez",
-     "kurta stitching"
+     "kurta stitching",
+     "sew shirts",
+     "stitch shirts",
+     "sew trousers",
+     "stitch trousers",
+     "shirts and trousers"
     ],
     "roman_ur": [
      "ladies suit",
@@ -240,7 +252,9 @@
      "قمیض کی سلائی",
      "درزی",
      "درزن",
-     "لیڈیز ٹیلر"
+     "لیڈیز ٹیلر",
+     "کپڑے سیتی",
+     "سوٹ سیتی"
     ]
    }
   },
@@ -264,7 +278,13 @@
      "clothing repair",
      "resizing",
      "mending",
-     "fitting adjustments"
+     "fitting adjustments",
+     "repair",
+     "repairing",
+     "torn clothes",
+     "shorten",
+     "shortening",
+     "lengthen"
     ],
     "roman_ur": [
      "alteration",
@@ -338,7 +358,11 @@
      "quality checking",
      "final finishing",
      "garment finishing",
-     "trimming"
+     "trimming",
+     "press",
+     "iron",
+     "finish garments",
+     "finishing garments"
     ],
     "roman_ur": [
      "finishing",
@@ -493,7 +517,10 @@
      "lehenga",
      "shadi ke joray",
      "shadi ke kapray",
-     "shadi dress"
+     "shadi dress",
+     "dulhan ke jore",
+     "shadi ke jore",
+     "shaadi ke jore"
     ],
     "ur": [
      "دلہن کا جوڑا",
@@ -525,7 +552,11 @@
      "kids dresses",
      "kids stitching",
      "frocks",
-     "baby frocks"
+     "baby frocks",
+     "school uniforms",
+     "school uniform",
+     "children's clothes",
+     "clothes for children"
     ],
     "roman_ur": [
      "bachon ke kapray",
@@ -563,7 +594,12 @@
      "jewellery making",
      "handmade jewelry",
      "handmade jewellery",
-     "bead jewelry"
+     "bead jewelry",
+     "beaded jewellery",
+     "beaded jewelry",
+     "beaded",
+     "jewellery",
+     "jewelry"
     ],
     "roman_ur": [
      "moti ka kaam",
@@ -573,7 +609,11 @@
      "jewellery banana",
      "zewar banana",
      "mala banana",
-     "bead work"
+     "bead work",
+     "moti",
+     "motiyon",
+     "haar banana",
+     "kangan banana"
     ],
     "ur": [
      "موتیوں کا کام",
@@ -648,7 +688,12 @@
      "handmade decor",
      "paper crafts",
      "handmade gifts",
-     "gift items"
+     "gift items",
+     "decoration pieces",
+     "decoration",
+     "home decor",
+     "glass painting",
+     "paint bottles"
     ],
     "roman_ur": [
      "dastkari",
@@ -740,7 +785,11 @@
      "estimating cost",
      "quotation",
      "quotations",
-     "making quotes"
+     "making quotes",
+     "calculate the price",
+     "calculate price",
+     "calculating prices",
+     "price of each order"
     ],
     "roman_ur": [
      "rate tay karna",
@@ -779,7 +828,11 @@
      "maintain records",
      "maintaining accounts",
      "ledger",
-     "cash book"
+     "cash book",
+     "income and expenses",
+     "expenses",
+     "keep accounts",
+     "keeping accounts"
     ],
     "roman_ur": [
      "hisab kitab",
@@ -857,7 +910,12 @@
      "taking pictures",
      "product pictures",
      "clicking pictures",
-     "mobile photography"
+     "mobile photography",
+     "photos",
+     "photo",
+     "photographs",
+     "take photos",
+     "take pictures"
     ],
     "roman_ur": [
      "photography",
@@ -1036,6 +1094,68 @@
      "ٹیوشن",
      "کورس کروانا",
      "استانی"
+    ]
+   }
+  },
+  {
+   "id": "cooking",
+   "label_en": "Cooking / home food",
+   "label_ur": "کھانا پکانا",
+   "category": "food",
+   "implies": [],
+   "synonyms": {
+    "en": [
+     "cooking",
+     "cook",
+     "home cooking",
+     "homemade food",
+     "home made food",
+     "home-made food",
+     "home cooked food",
+     "catering",
+     "tiffin",
+     "tiffin service",
+     "lunch box",
+     "lunch boxes",
+     "baking",
+     "bake",
+     "cakes",
+     "frozen food",
+     "frozen items",
+     "food orders"
+    ],
+    "roman_ur": [
+     "khana",
+     "khana banana",
+     "khana pakana",
+     "khana banati",
+     "khana pakati",
+     "khane banana",
+     "khanay banana",
+     "khane pakana",
+     "pakwan",
+     "cooking karna",
+     "cooking karti",
+     "salan",
+     "mithai",
+     "tiffin lagana"
+    ],
+    "ur": [
+     "کھانا پکانا",
+     "کھانا بنانا",
+     "کھانا پکاتی",
+     "کھانا بناتی",
+     "کھانے پکانا",
+     "کھانے بنانا",
+     "پکوان",
+     "کھانے",
+     "ٹفن",
+     "کیٹرنگ",
+     "بیکنگ",
+     "کیک",
+     "سالن",
+     "مٹھائی",
+     "کوکنگ"
     ]
    }
   }

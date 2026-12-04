@@ -1,0 +1,31 @@
+id,language,text,gold_skills
+TE01,english,"I stitch kurtas and shalwar suits for women in my building, I have my own machine.",dress_stitching;basic_stitching;machine_stitching
+TE02,english,I fix broken zips and take in loose dresses.,clothing_alterations;basic_stitching
+TE03,english,I crochet table mats and small toys.,crochet_knitting
+TE04,english,I work as a seamstress and sew clothes for kids.,basic_stitching;kids_wear;dress_stitching
+TE05,english,I can embroider by hand and I also know beading.,hand_embroidery;beadwork
+TE06,english,I run an Instagram page where I sell my handmade candles.,social_media_marketing;online_selling;handicrafts
+TE07,english,I teach sewing to young girls on weekends.,teaching_training;basic_stitching
+TE08,english,"I iron, fold and pack finished garments for a factory.",finishing_pressing
+TE09,english,I measure customers and draft paper patterns for their clothes.,measurements;pattern_cutting
+TE10,english,I have never used a sewing machine but I can do hand stitching.,basic_stitching
+TR01,roman_urdu,Main bachon ke frock aur school uniform silti hoon.,kids_wear;dress_stitching;basic_stitching
+TR02,roman_urdu,Mujhe machine par kadhai karna aata hai.,machine_embroidery;machine_stitching;basic_stitching
+TR03,roman_urdu,Main shaadi ke kapre aur lehenga tayyar karti hoon.,bridal_wear;dress_stitching;basic_stitching
+TR04,roman_urdu,Main haath se tanke lagati hoon aur kapron ki marammat karti hoon.,basic_stitching;clothing_alterations
+TR05,roman_urdu,Main WhatsApp par order leti hoon aur Instagram par apni cheezein bechti hoon.,smartphone_basics;social_media_marketing;online_selling
+TR06,roman_urdu,Mujhe crochet aur knitting dono aate hain.,crochet_knitting
+TR07,roman_urdu,Main dupatton par pico aur fall lagati hoon.,fall_pico
+TR08,roman_urdu,Main har order ki qeemat ka hisaab lagati hoon.,pricing_costing
+TR09,roman_urdu,Main kapre press karti hoon aur dhaage kaatti hoon.,finishing_pressing
+TR10,roman_urdu,Mujhe silai nahi aati lekin crochet aata hai.,crochet_knitting
+TU01,urdu,میں دلہن کے لباس تیار کرتی ہوں۔,bridal_wear;dress_stitching;basic_stitching
+TU02,urdu,میں سلائی سیکھا رہی ہوں اور کپڑوں کی مرمت کرتی ہوں۔,basic_stitching;clothing_alterations
+TU03,urdu,میں موتیوں سے ہار اور کنگن بناتی ہوں۔,beadwork
+TU04,urdu,مجھے ہاتھ کی کڑھائی اور کروشیا دونوں آتے ہیں۔,hand_embroidery;crochet_knitting
+TU05,urdu,میں انسٹاگرام پر اپنا کام بیچتی ہوں۔,social_media_marketing;online_selling
+TU06,urdu,میں کپڑوں کا ناپ لیتی ہوں۔,measurements
+TU07,urdu,میں دوپٹوں پر پیکو کرتی ہوں۔,fall_pico
+TU08,urdu,میرے پاس سلائی مشین ہے اور میں سوٹ سیتی ہوں۔,machine_stitching;basic_stitching;dress_stitching
+TU09,urdu,میں اپنی آمدنی اور خرچ کا حساب رکھتی ہوں۔,bookkeeping_basic
+TU10,urdu,مجھے کڑھائی نہیں آتی لیکن میں دستکاری کرتی ہوں۔,handicrafts

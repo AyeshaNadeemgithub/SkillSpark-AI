@@ -5,3 +5,7 @@ backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#EEF0F8"
 textColor = "#1A1D2E"
 font = "sans serif"
+
+[client]
+# "viewer" hides the developer options (Deploy, Rerun, Clear cache) from the top-right toolbar.
+toolbarMode = "viewer"

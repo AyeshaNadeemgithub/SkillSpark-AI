@@ -1,0 +1,31 @@
+id,language,text,gold_skills
+HE01,english,I sew shirts and trousers for my family and neighbours on my sewing machine.,basic_stitching;machine_stitching;dress_stitching
+HE02,english,I can knit sweaters and caps for babies.,crochet_knitting
+HE03,english,I repair torn clothes and shorten trousers for customers in my street.,clothing_alterations;basic_stitching
+HE04,english,I keep a notebook of my income and expenses and calculate the price of each order.,bookkeeping_basic;pricing_costing
+HE05,english,I take good photos of my products with my phone and post them on Facebook.,product_photography;social_media_marketing
+HE06,english,"I do not know embroidery, but I can press and finish garments neatly.",finishing_pressing
+HE07,english,I have made wedding dresses for brides for 10 years.,bridal_wear;dress_stitching;basic_stitching
+HE08,english,I make school uniforms for children.,kids_wear;dress_stitching;basic_stitching
+HE09,english,"I know about different fabrics like lawn, cotton and chiffon.",fabric_knowledge
+HE10,english,I paint glass bottles and make decoration pieces at home.,handicrafts
+HR01,roman_urdu,Mujhe sweater bunna aata hai aur crochet se topiyan banati hoon.,crochet_knitting
+HR02,roman_urdu,Main kapron ki marammat aur fitting karti hoon.,clothing_alterations;basic_stitching
+HR03,roman_urdu,"Meri apni silai machine hai, roz 5 ghante kaam karti hoon.",machine_stitching;basic_stitching
+HR04,roman_urdu,Main dulhan ke jore banati hoon aur un par haath ki kadhai karti hoon.,bridal_wear;dress_stitching;basic_stitching;hand_embroidery
+HR05,roman_urdu,Mujhe kadhai nahi aati lekin dupatte par pico kar leti hoon.,fall_pico
+HR06,roman_urdu,Main mohalle ki larkiyon ko silai sikhati hoon.,teaching_training;basic_stitching
+HR07,roman_urdu,Main naap le kar kapra kaatti hoon.,measurements;pattern_cutting
+HR08,roman_urdu,Main Daraz par apni cheezein bechti hoon aur hisaab kitaab rakhti hoon.,online_selling;bookkeeping_basic
+HR09,roman_urdu,Main moti se kangan aur haar banati hoon.,beadwork
+HR10,roman_urdu,Customer se baat karna aur order lena mujhe acha lagta hai.,customer_communication
+HU01,urdu,میں سلائی مشین پر کپڑے سیتی ہوں۔,machine_stitching;basic_stitching;dress_stitching
+HU02,urdu,مجھے کروشیا اور بنائی آتی ہے۔,crochet_knitting
+HU03,urdu,میں بچوں کے کپڑے بناتی ہوں۔,kids_wear;dress_stitching;basic_stitching
+HU04,urdu,میں ہاتھ سے کڑھائی کرتی ہوں، دس سال کا تجربہ ہے۔,hand_embroidery
+HU05,urdu,میں کپڑوں کی الٹریشن کرتی ہوں اور ناپ لیتی ہوں۔,clothing_alterations;basic_stitching;measurements
+HU06,urdu,میں دستکاری کی چیزیں بناتی ہوں اور فیس بک پر بیچتی ہوں۔,handicrafts;online_selling;social_media_marketing
+HU07,urdu,مجھے مشین کی کڑھائی آتی ہے۔,machine_embroidery;machine_stitching;basic_stitching
+HU08,urdu,میں کپڑوں پر استری اور فنشنگ کا کام کرتی ہوں۔,finishing_pressing
+HU09,urdu,میں عورتوں کو سلائی سکھاتی ہوں۔,teaching_training;basic_stitching
+HU10,urdu,مجھے سلائی نہیں آتی لیکن موتیوں کا کام آتا ہے۔,beadwork

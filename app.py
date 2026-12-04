@@ -117,7 +117,18 @@ st.selectbox("Opportunity to explore", opp_ids, key="opp",
              format_func=lambda i: f"{by_id[i].title} ({by_id[i].score:.0f}% match)")
 chosen = by_id[st.session_state.opp]
 plan = pipe.plan_learning(profile, chosen.opportunity_id)
-income = pipe.estimate_income(profile, chosen.opportunity_id)
+
+# Income inputs (PRD 5.6): the user may replace the typical values with her own numbers in the Income tab.
+default_income = pipe.estimate_income(profile, chosen.opportunity_id)
+if st.session_state.get("inc_for") != (chosen.opportunity_id, profile.hours_per_week):
+    st.session_state.update(inc_for=(chosen.opportunity_id, profile.hours_per_week),
+                            inc_tasks=float(default_income.tasks_per_month), inc_price=float(default_income.avg_price),
+                            inc_cost=float(default_income.monthly_cost))
+if st.session_state.get("inc_custom"):
+    income = pipe.estimate_income(profile, chosen.opportunity_id, st.session_state.inc_tasks,
+                                  st.session_state.inc_price, st.session_state.inc_cost)
+else:
+    income = default_income
 
 tab_dash, tab_skills, tab_opps, tab_learn, tab_income = st.tabs(
     ["Dashboard", "My skills", "Opportunities", "Learning path", "Income estimate"])
@@ -170,6 +181,14 @@ with tab_skills:
 with tab_opps:
     st.subheader("Opportunities that fit you")
     st.caption("Ranked by K-nearest-neighbour similarity between your profile and what each opportunity needs.")
+    with st.expander("How is the match % calculated?"):
+        st.markdown(
+            "Match % = 100 x (1 - distance). The distance is between 0 (perfect fit) and 1 (no fit) and adds up:\n"
+            "- **Skills (55%)**: the share of the job's learning hours you are missing (75%) and the share of your "
+            "skills the job does not use (25%). Skills that take longer to learn count more.\n"
+            "- **Experience (10%)**, **hours (10%)**: only a shortfall counts, having more is never penalised.\n"
+            "- **Sewing machine (15%)**, **smartphone (10%)**: counted only if the job needs one and you do not have it.\n\n"
+            "It is a similarity score, not a probability of getting work.")
     for r in ranked[:5]:
         with st.container(border=True):
             st.markdown(f"**{r.title}**  \n{pipe.opportunities.loc[r.opportunity_id, 'description']}")
@@ -223,9 +242,17 @@ with tab_learn:
 # ------------------------------------------------------------------ income
 with tab_income:
     st.subheader(f"Income estimate for: {chosen.title}")
+    st.toggle("Use my own numbers", key="inc_custom",
+              help="Enter what you really charge, how many orders you get and what you spend.")
+    if st.session_state.inc_custom:
+        c1, c2, c3 = st.columns(3)
+        c1.number_input("Orders per month", min_value=0.0, max_value=2000.0, step=1.0, key="inc_tasks")
+        c2.number_input("Price per order (Rs)", min_value=0.0, max_value=1_000_000.0, step=50.0, key="inc_price")
+        c3.number_input("Material and running costs per month (Rs)", min_value=0.0, max_value=1_000_000.0,
+                        step=100.0, key="inc_cost")
     a, b = st.columns(2)
     a.metric("Estimated monthly income", rs(income.monthly_income))
-    b.metric("Likely range", f"{rs(income.low)} to {rs(income.high)}")
+    b.metric("Likely range (about 8 in 10 cases)", f"{rs(income.low)} to {rs(income.high)}")
     st.dataframe(pd.DataFrame([
         {"Factor": "Orders you could complete per month", "Value": f"{income.tasks_per_month:g}"},
         {"Factor": "Average price per order", "Value": rs(income.avg_price)},
@@ -239,15 +266,18 @@ with tab_income:
         m1.metric("MAE", rs(m["MAE"]))
         m2.metric("RMSE", rs(m["RMSE"]))
         m3.metric("R²", f"{m['R2']:.2f}")
-        st.caption(f"Measured on {m['n_test']} held-out sample records. The training data is sample data, so treat this as a demonstration.")
+        st.caption(f"Measured on {m['n_test']} held-out sample records. The range is ±{m['RANGE_PCT']:.0%} of the "
+                   f"estimate and contained the real value in {m['range_coverage']:.0%} of those records. The training "
+                   "data is synthetic sample data, so treat this as a demonstration.")
         st.dataframe(pipe.income_model.coefficients().round(2), hide_index=True)
 
 # ------------------------------------------------------------------ save / load
 with st.sidebar:
     st.divider()
     if st.button("Save my profile", use_container_width=True):
-        db.save_profile(profile)
-        st.success("Profile saved.")
+        uid = db.save_profile(profile)
+        db.save_prediction(uid, chosen.opportunity_id, income)
+        st.success("Profile and income estimate saved.")
     saved = db.list_profiles()
     if saved:
         choice = st.selectbox("Saved profiles", [s[0] for s in saved],
