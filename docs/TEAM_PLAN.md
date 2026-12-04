@@ -55,7 +55,7 @@ swaps them. This code follows the Project Description (3 = A*, 4 = income). Fix 
 ## 5. Before you submit
 
 - Each member must be able to explain every line of their own module and answer the viva questions in their brief.
-- The starter baseline in this repository was generated with AI assistance (Claude). Check your department's policy on AI-assisted
+- The starter baseline in this repository was generated with AI assistance. Check your department's policy on AI-assisted
   code and state the assistance and each member's real contribution honestly in the report's acknowledgements.
 - State clearly in the report that income data is synthetic unless you replaced it with real data.
 - Never put real names, phone numbers or addresses of survey participants in the repo.
