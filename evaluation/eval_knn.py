@@ -3,6 +3,8 @@
 Run:  python -m evaluation.eval_knn
 Gold = data/users_sample.csv column `relevant_opportunities` (judged by hand, NOT produced by the model).
 """
+from math import comb
+
 import numpy as np
 import pandas as pd
 from sklearn.neighbors import NearestNeighbors
@@ -58,7 +60,26 @@ def evaluate(k: int = 3, verbose: bool = True) -> dict:
         for name in summary:
             print(f"  {name:<28}{summary[name]:.3f}   {r_summary[name]:.3f}")
         print("(P@3 cannot exceed 0.67 for users with only 2 relevant opportunities - use R-precision to compare.)")
+        significance(rprec["suitability KNN (ours)"], rprec["cosine KNN (skills only)"])
     return summary
+
+
+def significance(ours: list[float], base: list[float], n_boot: int = 10_000, seed: int = 0) -> dict:
+    """Is 'ours' really better than the baseline, or is the gap noise? With 12 users it is usually noise.
+    * Sign test: count users where ours wins / loses (ties dropped); two-sided exact binomial p-value.
+    * Paired bootstrap: 95% interval of the mean per-user difference."""
+    diff = np.array(ours) - np.array(base)
+    wins, losses = int((diff > 0).sum()), int((diff < 0).sum())
+    n = wins + losses
+    p_sign = min(1.0, 2 * sum(comb(n, i) for i in range(0, min(wins, losses) + 1)) / 2 ** n) if n else 1.0
+    rng = np.random.default_rng(seed)
+    boots = rng.choice(diff, size=(n_boot, len(diff)), replace=True).mean(axis=1)
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    print(f"\nOurs vs cosine (R-precision, paired over {len(diff)} users): wins={wins} losses={losses} ties={len(diff) - n}")
+    print(f"  sign test p = {p_sign:.3f}   mean difference = {diff.mean():+.3f}   95% bootstrap CI = [{lo:+.3f}, {hi:+.3f}]")
+    verdict = "NOT significant" if (p_sign >= 0.05 or lo <= 0) else "significant"
+    print(f"  -> difference is {verdict} at the 5% level. Report it as such; more labelled users are needed.")
+    return {"wins": wins, "losses": losses, "p_sign": p_sign, "ci": (float(lo), float(hi))}
 
 
 if __name__ == "__main__":
