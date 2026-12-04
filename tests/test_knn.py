@@ -26,15 +26,15 @@ def test_scores_sorted_and_in_range():
 
 def test_missing_machine_is_flagged_and_lowers_score():
     skills = ["basic_stitching", "machine_stitching", "measurements", "clothing_alterations"]
-    with_m = next(r for r in rec.recommend(profile(skills=skills), 15) if r.opportunity_id == "O02")
-    without = next(r for r in rec.recommend(profile(skills=skills, has_sewing_machine=False), 15) if r.opportunity_id == "O02")
+    with_m = next(r for r in rec.recommend(profile(skills=skills), len(rec.opps)) if r.opportunity_id == "O02")
+    without = next(r for r in rec.recommend(profile(skills=skills, has_sewing_machine=False), len(rec.opps)) if r.opportunity_id == "O02")
     assert "Needs a sewing machine" in without.blockers and without.score < with_m.score
 
 
 def test_extra_experience_is_not_penalised():
     skills = ["pattern_cutting", "measurements", "fabric_knowledge"]
-    a = rec.recommend(profile(skills=skills, experience_years=1), 15)
-    b = rec.recommend(profile(skills=skills, experience_years=20), 15)
+    a = rec.recommend(profile(skills=skills, experience_years=1), len(rec.opps))
+    b = rec.recommend(profile(skills=skills, experience_years=20), len(rec.opps))
     sa = {r.opportunity_id: r.score for r in a}
     sb = {r.opportunity_id: r.score for r in b}
     assert all(sb[k] >= sa[k] for k in sa)
