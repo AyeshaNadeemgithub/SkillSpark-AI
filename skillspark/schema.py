@@ -1,5 +1,3 @@
-"""Shared data structures. These are the *contracts* between the four modules and the UI.
-Do not rename fields without telling the whole team."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
@@ -10,18 +8,19 @@ class SkillMatch:
     skill_id: str
     matched_text: str
     confidence: float
-    method: str                 # "exact" | "fuzzy" | "rule"
+    method: str
     negated: bool = False
 
 
 @dataclass
 class ExtractionResult:
-    language: str                              # urdu | roman_urdu | english | mixed
-    matches: list[SkillMatch]                  # positive matches (explicit + rule-inferred)
-    negated: list[SkillMatch]                  # skills the user said they do NOT have
+    language: str
+    matches: list[SkillMatch]
+    negated: list[SkillMatch]
     experience_years: float | None
     hours_per_week: float | None
     normalized_text: str = ""
+    wanted: list[SkillMatch] = field(default_factory=list)
 
     @property
     def skill_ids(self) -> list[str]:
@@ -51,12 +50,12 @@ class Recommendation:
     opportunity_id: str
     title: str
     category: str
-    score: float                    # 0-100 compatibility
-    distance: float                 # KNN distance (0 = perfect)
+    score: float
+    distance: float
     matched_skills: list[str]
     missing_skills: list[str]
     notes: list[str]
-    blockers: list[str]             # e.g. "needs a sewing machine"
+    blockers: list[str]
 
 
 @dataclass
@@ -81,8 +80,8 @@ class SearchStats:
 @dataclass
 class LearningPlan:
     opportunity_id: str
-    missing_skills: list[str]       # skills required by the opportunity that the user lacks
-    steps: list[PathStep]           # includes prerequisite skills the user also lacks
+    missing_skills: list[str]
+    steps: list[PathStep]
     total_hours: float
     weeks: float
     astar: SearchStats

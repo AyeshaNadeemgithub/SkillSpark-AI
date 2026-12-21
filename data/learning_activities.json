@@ -1,0 +1,369 @@
+{
+  "_note": "Learning activities shown in each step of the A* learning path. Two per skill: one to learn (watch / ask), one to practise. Hours are a share of the skill's learning hours in skill_graph.json. Every skill in skill_graph.json must have an entry (tests/test_data.py checks this).",
+  "activities": {
+    "basic_stitching": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Watch a beginner hand-stitching tutorial (running, back and hem stitch)",
+        "ur": "ہاتھ کی سلائی کے بنیادی ٹانکوں کی ویڈیو دیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Stitch 5 practice pieces: a cushion cover, a hem and a button",
+        "ur": "پانچ مشقی ٹکڑے سئیں: کشن کور، ترپائی اور بٹن"
+      }
+    ],
+    "machine_stitching": [
+      {
+        "type": "watch",
+        "share": 0.2,
+        "en": "Learn threading, tension and straight seams on a sewing machine",
+        "ur": "مشین میں دھاگہ ڈالنا، ٹینشن اور سیدھی سلائی سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.8,
+        "en": "Sew 10 straight and curved seams on scrap fabric",
+        "ur": "بچے ہوئے کپڑے پر دس سیدھی اور گول سلائیاں کریں"
+      }
+    ],
+    "measurements": [
+      {
+        "type": "watch",
+        "share": 0.4,
+        "en": "Learn the standard body measurements for a ladies suit",
+        "ur": "لیڈیز سوٹ کے لیے جسم کے بنیادی ناپ سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.6,
+        "en": "Measure 3 family members and write a measurement card for each",
+        "ur": "گھر کے تین افراد کا ناپ لے کر ہر ایک کا ناپ کارڈ بنائیں"
+      }
+    ],
+    "fabric_knowledge": [
+      {
+        "type": "watch",
+        "share": 0.4,
+        "en": "Learn common fabrics: lawn, cotton, khaddar, chiffon, silk",
+        "ur": "عام کپڑوں کی پہچان سیکھیں: لان، کاٹن، کھدر، شیفون، ریشم"
+      },
+      {
+        "type": "practise",
+        "share": 0.6,
+        "en": "Visit a cloth shop and note price, width and use of 5 fabrics",
+        "ur": "کپڑے کی دکان پر پانچ کپڑوں کی قیمت، چوڑائی اور استعمال لکھیں"
+      }
+    ],
+    "pattern_cutting": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Follow a kameez pattern drafting tutorial",
+        "ur": "قمیض کا پیٹرن بنانے کی ویڈیو کے ساتھ ساتھ کام کریں"
+      },
+      {
+        "type": "project",
+        "share": 0.7,
+        "en": "Draft and cut a kameez and shalwar pattern on newspaper, then on fabric",
+        "ur": "اخبار پر اور پھر کپڑے پر قمیض شلوار کی کٹائی کریں"
+      }
+    ],
+    "dress_stitching": [
+      {
+        "type": "watch",
+        "share": 0.2,
+        "en": "Learn the stitching order of a full suit (shoulders, sleeves, side seams, neck)",
+        "ur": "پورے سوٹ کی سلائی کی ترتیب سیکھیں: کندھے، آستین، سائیڈ، گلا"
+      },
+      {
+        "type": "project",
+        "share": 0.8,
+        "en": "Stitch 2 complete suits for family members and get feedback",
+        "ur": "گھر والوں کے لیے دو مکمل سوٹ سئیں اور رائے لیں"
+      }
+    ],
+    "clothing_alterations": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn to take in, let out and shorten garments",
+        "ur": "کپڑے تنگ، کھلا اور چھوٹا کرنا سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Alter 5 old garments at home (hem, waist, sleeves)",
+        "ur": "گھر کے پانچ پرانے کپڑوں میں تبدیلی کریں"
+      }
+    ],
+    "fall_pico": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Watch how fall is attached and pico is done on a dupatta",
+        "ur": "دوپٹے پر فال لگانے اور پیکو کرنے کی ویڈیو دیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Finish 3 dupattas with fall and pico",
+        "ur": "تین دوپٹوں پر فال اور پیکو کریں"
+      }
+    ],
+    "finishing_pressing": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn thread cutting, pressing temperatures and folding for delivery",
+        "ur": "دھاگے کاٹنا، استری کا درجہ حرارت اور تہہ کرنا سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Finish and press 5 stitched garments ready for a customer",
+        "ur": "پانچ سلے ہوئے کپڑے گاہک کے لیے تیار کر کے استری کریں"
+      }
+    ],
+    "hand_embroidery": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn 6 basic embroidery stitches (stem, chain, satin, French knot)",
+        "ur": "کڑھائی کے چھ بنیادی ٹانکے سیکھیں"
+      },
+      {
+        "type": "project",
+        "share": 0.7,
+        "en": "Embroider a neckline or a small cushion with a simple motif",
+        "ur": "گلے یا چھوٹے کشن پر سادہ ڈیزائن کی کڑھائی کریں"
+      }
+    ],
+    "machine_embroidery": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn machine embroidery settings, hoop use and thread changes",
+        "ur": "مشین کڑھائی کی سیٹنگ، فریم اور دھاگہ بدلنا سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Make 3 machine-embroidered samples on scrap fabric",
+        "ur": "بچے ہوئے کپڑے پر مشین کڑھائی کے تین نمونے بنائیں"
+      }
+    ],
+    "bridal_wear": [
+      {
+        "type": "watch",
+        "share": 0.2,
+        "en": "Study bridal designs: heavy fabrics, lining, can-can and finishing",
+        "ur": "برائیڈل ڈیزائن، بھاری کپڑے، استر اور فنشنگ کا مطالعہ کریں"
+      },
+      {
+        "type": "project",
+        "share": 0.8,
+        "en": "Stitch one formal or bridal outfit under the guidance of an experienced tailor",
+        "ur": "تجربہ کار درزی کی نگرانی میں ایک فارمل یا برائیڈل جوڑا سئیں"
+      }
+    ],
+    "kids_wear": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn children's size charts and easy patterns (frock, kurta)",
+        "ur": "بچوں کے سائز اور آسان پیٹرن سیکھیں: فراک، کرتا"
+      },
+      {
+        "type": "project",
+        "share": 0.7,
+        "en": "Stitch 2 children's outfits in different sizes",
+        "ur": "مختلف سائز میں بچوں کے دو جوڑے سئیں"
+      }
+    ],
+    "beadwork": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn bead stringing, wire work and closures",
+        "ur": "موتی پرونا، تار کا کام اور ہک لگانا سیکھیں"
+      },
+      {
+        "type": "project",
+        "share": 0.7,
+        "en": "Make a set of 3 bracelets or earrings to show customers",
+        "ur": "گاہکوں کو دکھانے کے لیے تین بریسلیٹ یا بالیاں بنائیں"
+      }
+    ],
+    "crochet_knitting": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn chain, single and double crochet (or knit and purl)",
+        "ur": "کروشیا کے بنیادی ٹانکے یا بنائی سیکھیں"
+      },
+      {
+        "type": "project",
+        "share": 0.7,
+        "en": "Crochet or knit a baby cap and a small bag",
+        "ur": "بچے کی ٹوپی اور چھوٹا بیگ بنائیں"
+      }
+    ],
+    "handicrafts": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn one craft: decorated boxes, rilli patchwork or wall hangings",
+        "ur": "ایک دستکاری سیکھیں: سجے ڈبے، رلی یا دیوار کی سجاوٹ"
+      },
+      {
+        "type": "project",
+        "share": 0.7,
+        "en": "Make 3 finished pieces and price them",
+        "ur": "تین مکمل چیزیں بنا کر ان کی قیمت طے کریں"
+      }
+    ],
+    "customer_communication": [
+      {
+        "type": "watch",
+        "share": 0.4,
+        "en": "Learn how to take an order: design, size, price, delivery date in writing",
+        "ur": "آرڈر لینا سیکھیں: ڈیزائن، سائز، قیمت اور تاریخ لکھ کر"
+      },
+      {
+        "type": "practise",
+        "share": 0.6,
+        "en": "Role-play 3 customer conversations, including a complaint",
+        "ur": "گاہک سے تین بات چیت کی مشق کریں، ایک شکایت سمیت"
+      }
+    ],
+    "pricing_costing": [
+      {
+        "type": "watch",
+        "share": 0.4,
+        "en": "Learn to add material, thread, electricity and your time into a price",
+        "ur": "قیمت میں سامان، دھاگہ، بجلی اور اپنا وقت شامل کرنا سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.6,
+        "en": "Make a price list for 5 items you can make",
+        "ur": "اپنی پانچ چیزوں کی قیمتوں کی فہرست بنائیں"
+      }
+    ],
+    "bookkeeping_basic": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn a simple income and expense register",
+        "ur": "آمدن اور خرچ کا سادہ رجسٹر رکھنا سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Keep a register of every order and expense for 2 weeks",
+        "ur": "دو ہفتے ہر آرڈر اور خرچ کا حساب لکھیں"
+      }
+    ],
+    "smartphone_basics": [
+      {
+        "type": "watch",
+        "share": 0.4,
+        "en": "Learn WhatsApp messages, voice notes, photos and sharing location",
+        "ur": "واٹس ایپ پیغام، وائس نوٹ، تصویر اور لوکیشن بھیجنا سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.6,
+        "en": "Send a photo of your work and a price to 3 contacts",
+        "ur": "اپنے کام کی تصویر اور قیمت تین لوگوں کو بھیجیں"
+      }
+    ],
+    "product_photography": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn daylight photos, plain backgrounds and close-ups with a phone",
+        "ur": "فون سے دن کی روشنی، سادہ پس منظر اور قریب سے تصویر لینا سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Take 10 clear photos of your products",
+        "ur": "اپنی چیزوں کی دس صاف تصویریں لیں"
+      }
+    ],
+    "online_selling": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn WhatsApp Business catalogue, payment by mobile wallet and courier booking",
+        "ur": "واٹس ایپ بزنس کیٹلاگ، موبائل والٹ سے ادائیگی اور کورئیر بکنگ سیکھیں"
+      },
+      {
+        "type": "project",
+        "share": 0.7,
+        "en": "Set up a catalogue with 5 products and sell to one customer",
+        "ur": "پانچ چیزوں کا کیٹلاگ بنا کر ایک گاہک کو بیچیں"
+      }
+    ],
+    "social_media_marketing": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn to post on Facebook/Instagram with prices and hashtags",
+        "ur": "فیس بک اور انسٹاگرام پر قیمت اور ہیش ٹیگ کے ساتھ پوسٹ کرنا سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Post 3 times a week for 2 weeks and note the replies",
+        "ur": "دو ہفتے، ہفتے میں تین بار پوسٹ کریں اور جواب لکھیں"
+      }
+    ],
+    "teaching_training": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Plan a 4-lesson beginner course from your own skill",
+        "ur": "اپنے ہنر سے چار اسباق کا ابتدائی کورس بنائیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Teach one lesson to 2 neighbours and ask what was unclear",
+        "ur": "دو پڑوسنوں کو ایک سبق سکھائیں اور پوچھیں کیا سمجھ نہیں آیا"
+      }
+    ],
+    "cooking": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn food hygiene, safe storage and fixed recipes with exact quantities",
+        "ur": "صفائی، محفوظ ذخیرہ اور ناپ تول والی ترکیبیں سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Cook 3 dishes the same way 3 times and check taste and cost each time",
+        "ur": "تین کھانے تین بار ایک ہی طریقے سے پکائیں اور ہر بار ذائقہ اور خرچ دیکھیں"
+      }
+    ],
+    "mehndi_art": [
+      {
+        "type": "watch",
+        "share": 0.3,
+        "en": "Learn cone making, paste consistency and 5 basic patterns (flowers, leaves, paisley)",
+        "ur": "کون بنانا، پیسٹ کی گاڑھائی اور پانچ بنیادی ڈیزائن سیکھیں"
+      },
+      {
+        "type": "practise",
+        "share": 0.7,
+        "en": "Practise on paper, then on 5 family members' hands, and photograph each design",
+        "ur": "پہلے کاغذ پر، پھر گھر کے پانچ افراد کے ہاتھوں پر مشق کریں اور ہر ڈیزائن کی تصویر لیں"
+      }
+    ]
+  }
+}

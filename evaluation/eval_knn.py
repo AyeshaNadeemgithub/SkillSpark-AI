@@ -1,8 +1,3 @@
-"""Evaluate Module 2: Precision@3 of the KNN recommender vs. baselines on human-judged sample users.
-
-Run:  python -m evaluation.eval_knn
-Gold = data/users_sample.csv column `relevant_opportunities` (judged by hand, NOT produced by the model).
-"""
 from math import comb
 
 import numpy as np
@@ -29,17 +24,35 @@ def precision_at_k(ranked: list[str], gold: set[str], k: int = 3) -> float:
 
 
 def r_precision(ranked: list[str], gold: set[str]) -> float:
-    """Precision at k = |gold|. Fairer than P@3 when a user has fewer than 3 relevant opportunities."""
     return len(set(ranked[:len(gold)]) & gold) / len(gold)
 
 
-def evaluate(k: int = 3, verbose: bool = True) -> dict:
-    users = load_users()
-    rec = OpportunityRecommender()
+def jaccard_ranking(user_skills: set[str], rec: OpportunityRecommender) -> list[str]:
+    scores = []
+    for row in rec.opps.itertuples():
+        need = set(row.required_skills)
+        scores.append((len(need & user_skills) / len(need | user_skills) if need | user_skills else 0.0, row.opportunity_id))
+    return [oid for _, oid in sorted(scores, key=lambda x: -x[0])]
+
+
+def popular_ranking(users: pd.DataFrame, leave_out: str, ids: list[str]) -> list[str]:
+    counts = {oid: 0 for oid in ids}
+    for row in users.itertuples():
+        if row.user_id == leave_out:
+            continue
+        for oid in row.relevant_opportunities.split(";"):
+            counts[oid] = counts.get(oid, 0) + 1
+    return sorted(ids, key=lambda oid: -counts[oid])
+
+
+def evaluate(k: int = 3, verbose: bool = True, users: pd.DataFrame | None = None, weights: dict | None = None,
+             missing_share: float | None = None) -> dict:
+    users = load_users() if users is None else users
+    rec = OpportunityRecommender(weights=weights, missing_share=missing_share)
     ids = list(rec.opps.opportunity_id)
-    # baseline 1: plain cosine KNN on skills only
     cos = NearestNeighbors(n_neighbors=len(ids), metric="cosine").fit(rec.X[:, :rec.S])
-    scores = {"suitability KNN (ours)": [], "cosine KNN (skills only)": [], "random (expected)": []}
+    scores = {"suitability KNN (ours)": [], "cosine KNN (skills only)": [], "Jaccard (skills only)": [],
+              "most popular (leave-one-out)": [], "random (expected)": []}
     rprec = {name: [] for name in scores}
     for row in users.itertuples():
         gold, prof = set(row.relevant_opportunities.split(";")), to_profile(row)
@@ -47,9 +60,15 @@ def evaluate(k: int = 3, verbose: bool = True) -> dict:
         _, idx = cos.kneighbors(rec.user_vector(prof)[:rec.S].reshape(1, -1))
         scores["suitability KNN (ours)"].append(precision_at_k(ours, gold, k))
         scores["cosine KNN (skills only)"].append(precision_at_k([ids[i] for i in idx[0]], gold, k))
+        jac = jaccard_ranking(set(prof.skills), rec)
+        pop = popular_ranking(users, row.user_id, ids)
+        scores["Jaccard (skills only)"].append(precision_at_k(jac, gold, k))
+        scores["most popular (leave-one-out)"].append(precision_at_k(pop, gold, k))
         scores["random (expected)"].append(len(gold) / len(ids))
         rprec["suitability KNN (ours)"].append(r_precision(ours, gold))
         rprec["cosine KNN (skills only)"].append(r_precision([ids[i] for i in idx[0]], gold))
+        rprec["Jaccard (skills only)"].append(r_precision(jac, gold))
+        rprec["most popular (leave-one-out)"].append(r_precision(pop, gold))
         rprec["random (expected)"].append(len(gold) / len(ids))
         if verbose:
             print(f"{row.user_id}: top-{k} = {ours[:k]}  gold = {sorted(gold)}  P@{k} = {scores['suitability KNN (ours)'][-1]:.2f}")
@@ -60,14 +79,12 @@ def evaluate(k: int = 3, verbose: bool = True) -> dict:
         for name in summary:
             print(f"  {name:<28}{summary[name]:.3f}   {r_summary[name]:.3f}")
         print("(P@3 cannot exceed 0.67 for users with only 2 relevant opportunities - use R-precision to compare.)")
-        significance(rprec["suitability KNN (ours)"], rprec["cosine KNN (skills only)"])
-    return summary
+        significance(rprec["suitability KNN (ours)"], rprec["cosine KNN (skills only)"], label="cosine")
+        significance(rprec["suitability KNN (ours)"], rprec["Jaccard (skills only)"], label="Jaccard")
+    return {"p_at_k": summary, "r_precision": r_summary, "per_user_r": rprec}
 
 
-def significance(ours: list[float], base: list[float], n_boot: int = 10_000, seed: int = 0) -> dict:
-    """Is 'ours' really better than the baseline, or is the gap noise? With 12 users it is usually noise.
-    * Sign test: count users where ours wins / loses (ties dropped); two-sided exact binomial p-value.
-    * Paired bootstrap: 95% interval of the mean per-user difference."""
+def significance(ours: list[float], base: list[float], n_boot: int = 10_000, seed: int = 0, label: str = "cosine") -> dict:
     diff = np.array(ours) - np.array(base)
     wins, losses = int((diff > 0).sum()), int((diff < 0).sum())
     n = wins + losses
@@ -75,7 +92,7 @@ def significance(ours: list[float], base: list[float], n_boot: int = 10_000, see
     rng = np.random.default_rng(seed)
     boots = rng.choice(diff, size=(n_boot, len(diff)), replace=True).mean(axis=1)
     lo, hi = np.percentile(boots, [2.5, 97.5])
-    print(f"\nOurs vs cosine (R-precision, paired over {len(diff)} users): wins={wins} losses={losses} ties={len(diff) - n}")
+    print(f"\nOurs vs {label} (R-precision, paired over {len(diff)} users): wins={wins} losses={losses} ties={len(diff) - n}")
     print(f"  sign test p = {p_sign:.3f}   mean difference = {diff.mean():+.3f}   95% bootstrap CI = [{lo:+.3f}, {hi:+.3f}]")
     verdict = "NOT significant" if (p_sign >= 0.05 or lo <= 0) else "significant"
     print(f"  -> difference is {verdict} at the 5% level. Report it as such; more labelled users are needed.")

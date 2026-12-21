@@ -1,8 +1,3 @@
-"""Performance tests PERF-01 .. PERF-06 (Software Testing Document, section 7).
-Measures real times over repeated runs on this machine and writes evaluation/results/performance.md.
-
-Run:  python -m evaluation.eval_performance
-"""
 from __future__ import annotations
 
 import platform
@@ -20,7 +15,7 @@ TEXT = "Main ghar par ladies suit ki silai karti hoon aur kadhai bhi aati hai. 6
 
 
 def timed(fn, repeats: int) -> dict:
-    fn()                                                          # warm-up (imports, caches)
+    fn()
     times = []
     for _ in range(repeats):
         t0 = time.perf_counter()
@@ -35,14 +30,14 @@ def measure(repeats: int = 50) -> pd.DataFrame:
     profile, _ = pipe.build_profile("perf", TEXT, ex.skill_ids, 6, 24, True, True)
     top = pipe.recommend(profile, 1)[0].opportunity_id
     ranked = pipe.recommend(profile, len(pipe.opportunities))
-    hardest = max(ranked, key=lambda r: len(r.missing_skills)).opportunity_id    # biggest search for A*
+    hardest = max(ranked, key=lambda r: len(r.missing_skills)).opportunity_id
 
     def load_datasets():
         load_vocab.cache_clear()
         load_graph_spec.cache_clear()
         load_vocab(); load_graph_spec(); load_opportunities(); pd.read_csv(DATA_DIR / "earnings.csv")
 
-    def dashboard():                                              # everything the app computes on one rerun
+    def dashboard():
         e = pipe.analyse_text(TEXT)
         p, _ = pipe.build_profile("perf", TEXT, e.skill_ids, 6, 24, True, True)
         r = pipe.recommend(p, len(pipe.opportunities))

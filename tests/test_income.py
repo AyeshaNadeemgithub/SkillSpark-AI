@@ -1,4 +1,3 @@
-"""Module 4 tests. LR-01 .. LR-10 are the test cases from the Software Testing Document (section 4.4)."""
 import numpy as np
 import pandas as pd
 import pytest
@@ -20,7 +19,6 @@ def _predict(**changes):
                          f["monthly_cost_pkr"], f["avg_price_pkr"])
 
 
-# ------------------------------------------------------------------ LR-01 .. LR-10
 def test_LR01_valid_inputs_give_a_number():
     value = _predict()
     assert isinstance(value, float) and np.isfinite(value) and value > 0
@@ -80,13 +78,11 @@ def test_LR09_result_has_pkr_currency_and_monthly_period():
 
 
 def test_LR10_unseen_feature_combination_still_predicts():
-    # 55 h/week, 25 years, 300 tasks at Rs 90 - far outside anything in earnings.csv
     out = predict_income({"hours_per_week": 55, "experience_years": 25, "tasks_per_month": 300,
                           "monthly_cost_pkr": 0, "avg_price_pkr": 90})
     assert np.isfinite(out["amount"]) and out["amount"] > 0
 
 
-# ------------------------------------------------------------------ model quality and data preparation
 def test_model_quality_on_sample_data():
     assert model.metrics["R2"] > 0.85 and model.metrics["MAE"] < 5000
 
@@ -106,10 +102,10 @@ def test_prepare_data_cleans_dirty_rows():
     good = {"opportunity_id": "O01", **VALID, TARGET: 20000.0}
     dirty = pd.DataFrame([
         good,
-        good,                                              # duplicate
-        {**good, TARGET: np.nan},                          # missing target
-        {**good, "hours_per_week": np.nan, TARGET: 21000}, # missing input -> median
-        {**good, "tasks_per_month": -3, TARGET: 22000},    # impossible value
+        good,
+        {**good, TARGET: np.nan},
+        {**good, "hours_per_week": np.nan, TARGET: 21000},
+        {**good, "tasks_per_month": -3, TARGET: 22000},
         {**good, "opportunity_id": "O03", TARGET: 9000},
     ])
     clean, report = prepare_data(dirty)
@@ -123,11 +119,10 @@ def test_training_data_needs_no_cleaning():
     assert model.cleaning_report["rows_in"] == model.cleaning_report["rows_out"]
 
 
-# ------------------------------------------------------------------ range, user inputs, saved model
 def test_range_is_proportional_and_covers_about_80_percent():
     lo_s, hi_s = model.range_for(5000)
     lo_b, hi_b = model.range_for(50000)
-    assert (hi_b - lo_b) > 5 * (hi_s - lo_s)                    # wider for bigger estimates (BUG-05)
+    assert (hi_b - lo_b) > 5 * (hi_s - lo_s)
     assert 0.70 <= model.metrics["range_coverage"] <= 0.90
 
 
@@ -148,5 +143,5 @@ def test_load_or_train_reuses_and_retrains(tmp_path):
     pkl = tmp_path / "m.pkl"
     first = IncomeModel.load_or_train(pkl, csv)
     assert pkl.exists() and IncomeModel.load_or_train(pkl, csv).data_hash == first.data_hash
-    pd.read_csv(csv).iloc[:600].to_csv(csv, index=False)        # data changed -> must retrain
+    pd.read_csv(csv).iloc[:600].to_csv(csv, index=False)
     assert IncomeModel.load_or_train(pkl, csv).metrics["n_train"] == 480

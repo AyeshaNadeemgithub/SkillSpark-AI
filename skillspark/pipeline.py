@@ -1,7 +1,3 @@
-"""Glue layer. The Streamlit app (and the evaluation scripts) talk to the four modules ONLY through this class.
-
-    build_profile -> recommend -> plan_learning -> estimate_income
-"""
 from __future__ import annotations
 
 from .data_loader import load_opportunities, load_vocab
@@ -21,7 +17,6 @@ class SkillSparkPipeline:
         self.graph = SkillGraph()
         self.income_model = IncomeModel.load_or_train()
 
-    # Module 1 ---------------------------------------------------------------
     def analyse_text(self, text: str) -> ExtractionResult:
         return self.extractor.extract(text)
 
@@ -33,16 +28,16 @@ class SkillSparkPipeline:
                               has_sewing_machine=has_sewing_machine, has_smartphone=has_smartphone)
         return profile, notes
 
-    # Module 2 ---------------------------------------------------------------
     def recommend(self, profile: UserProfile, k: int = 5) -> list[Recommendation]:
         return self.recommender.recommend(profile, k)
 
-    # Module 3 ---------------------------------------------------------------
-    def plan_learning(self, profile: UserProfile, opportunity_id: str) -> LearningPlan:
+    def plan_learning(self, profile: UserProfile, opportunity_id: str,
+                      study_hours_per_week: float | None = None) -> LearningPlan:
         required = list(self.opportunities.loc[opportunity_id, "required_skills"])
-        return self.graph.plan(set(profile.skills), opportunity_id, required)
+        if study_hours_per_week is None:
+            return self.graph.plan(set(profile.skills), opportunity_id, required)
+        return self.graph.plan(set(profile.skills), opportunity_id, required, study_hours_per_week)
 
-    # Module 4 ---------------------------------------------------------------
     def estimate_income(self, profile: UserProfile, opportunity_id: str, tasks_per_month: float | None = None,
                         avg_price: float | None = None, monthly_cost: float | None = None) -> IncomeEstimate:
         return self.income_model.estimate(profile, self.opportunities.loc[opportunity_id],

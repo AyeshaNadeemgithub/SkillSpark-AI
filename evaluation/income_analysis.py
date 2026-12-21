@@ -1,8 +1,3 @@
-"""Module 4 analysis for the report: model comparison, correlation matrix, residuals, error by opportunity,
-sensitivity analysis. Every number and figure is written to evaluation/results/.
-
-Run:  python -m evaluation.income_analysis
-"""
 from __future__ import annotations
 
 import matplotlib
@@ -30,7 +25,7 @@ FEATURE_SETS = {
     "D. revenue_est + cost + experience": ["revenue_est", "monthly_cost_pkr", "experience_years"],
     "E. raw + revenue_est + rev_x_exp": INPUTS + ["revenue_est", "rev_x_exp"],
     "F. revenue_est + rev_x_exp + cost (chosen)": ["revenue_est", "rev_x_exp", "monthly_cost_pkr"],
-    "G. F + one-hot category": ["revenue_est", "rev_x_exp", "monthly_cost_pkr"],   # cat_* added below
+    "G. F + one-hot category": ["revenue_est", "rev_x_exp", "monthly_cost_pkr"],
 }
 MODELS = {
     "LinearRegression": lambda: LinearRegression(),
@@ -76,11 +71,9 @@ def correlation(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def old_model_coefficients(df: pd.DataFrame) -> pd.DataFrame:
-    """Refit the previous feature set (B) to show the negative hours_per_week coefficient."""
     feats = FEATURE_SETS["B. raw + revenue_est (old model)"]
     m = LinearRegression().fit(df[feats], df[TARGET])
     out = pd.DataFrame({"feature": feats, "coefficient": m.coef_})
-    # Variance inflation factor: how well each feature is explained by the others (VIF > 5 = strong multicollinearity)
     vifs = []
     for f in feats:
         others = [o for o in feats if o != f]
@@ -133,7 +126,6 @@ def sensitivity(model: IncomeModel) -> pd.DataFrame:
     ax[0].set(xlabel="Working hours per week (experience = 3 years)", ylabel="Estimated monthly income (PKR)", title="Sensitivity to hours")
     ax[1].set(xlabel="Experience in years (20 hours/week)", ylabel="Estimated monthly income (PKR)", title="Sensitivity to experience")
 
-    # ORDER_UTILISATION: share of capacity filled with paid orders (assumed 0.65 in config.py)
     utils = np.linspace(0.3, 1.0, 15)
     o = opps.loc["O01"]
     est = []

@@ -52,6 +52,11 @@ not that the real world is this predictable. Improving this honestly is your mos
 - What is the difference between the 80% range in the app and a guarantee?
 - What is the risk of training and testing on data that came from the same generator?
 
+## Status, 21 Dec 2026
+- Earnings data regenerated after mehndi opportunities O31, O32 were added (1,536 synthetic rows, 32 opportunities).
+  Test results: MAE Rs 2,894, RMSE Rs 4,850, R² 0.958, 5-fold CV R² 0.961; 80% range ±16.8%, covers 76.3% of test rows.
+- Still not possible without people: the real survey (task 3) and a local price check (task 5).
+
 ## Status, 4 Dec 2026
 - Task 5: 13 opportunities added (O18–O30, 30 in total). Prices still need a local check.
 - Task 12: users extended to 32. Labels for S14–S32 were drafted by the AI assistant and **need team review**.

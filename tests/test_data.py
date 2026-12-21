@@ -1,4 +1,3 @@
-"""Data integrity tests - run these after every edit to the CSV/JSON files."""
 import pandas as pd
 
 from skillspark.config import DATA_DIR
@@ -19,7 +18,7 @@ def test_opportunity_skills_exist():
 
 def test_graph_is_acyclic_and_references_valid():
     spec = load_graph_spec()["skills"]
-    SkillGraph()                                          # raises if cyclic
+    SkillGraph()
     for s, d in spec.items():
         assert set(d["prereqs"]) | set(d["related"]) <= set(spec), s
 

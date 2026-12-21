@@ -1,0 +1,13 @@
+setting,algorithm,cases,skills_to_learn,valid,optimal,mean_cost_h,mean_expanded,mean_generated,mean_ms
+Real graph (26 skills),UCS (h=0),1002,3.74,1.0,1.0,60.29,14.28,13.49,0.1
+Real graph (26 skills),A* count h,1002,3.74,1.0,1.0,60.29,13.86,13.49,0.09
+Real graph (26 skills),A* sum h (ours),1002,3.74,1.0,1.0,60.29,4.9,7.01,0.04
+Real graph (26 skills),BFS,1002,3.74,1.0,0.95,60.38,14.28,13.28,0.07
+Synthetic (60 skills),UCS (h=0),40,9.4,1.0,1.0,221.44,108.82,108.55,0.77
+Synthetic (60 skills),A* count h,40,9.4,1.0,1.0,221.44,108.1,108.55,0.76
+Synthetic (60 skills),A* sum h (ours),40,9.4,1.0,1.0,221.44,18.18,39.08,0.19
+Synthetic (60 skills),BFS,40,9.4,1.0,0.85,221.76,108.82,107.82,0.6
+Synthetic (100 skills),UCS (h=0),40,10.07,1.0,1.0,233.7,135.38,134.38,1.03
+Synthetic (100 skills),A* count h,40,10.07,1.0,1.0,233.7,135.0,134.38,1.03
+Synthetic (100 skills),A* sum h (ours),40,10.07,1.0,1.0,233.7,14.98,31.12,0.16
+Synthetic (100 skills),BFS,40,10.07,1.0,0.8,234.17,135.38,134.38,0.8

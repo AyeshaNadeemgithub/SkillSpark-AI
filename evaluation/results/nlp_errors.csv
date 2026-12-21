@@ -1,0 +1,20 @@
+set,id,language,error,skill,cause,text
+nlp_test.csv,TE01,english,missed,dress_stitching,close phrasing,"I stitch kurtas and shalwar suits for women in my building, I have my own machine."
+nlp_test.csv,TE01,english,missed,machine_stitching,close phrasing,"I stitch kurtas and shalwar suits for women in my building, I have my own machine."
+nlp_test.csv,TE02,english,missed,basic_stitching,close phrasing,I fix broken zips and take in loose dresses.
+nlp_test.csv,TE02,english,missed,clothing_alterations,missing synonym,I fix broken zips and take in loose dresses.
+nlp_test.csv,TE04,english,missed,dress_stitching,missing synonym,I work as a seamstress and sew clothes for kids.
+nlp_test.csv,TE04,english,missed,kids_wear,close phrasing,I work as a seamstress and sew clothes for kids.
+nlp_test.csv,TE06,english,missed,handicrafts,close phrasing,I run an Instagram page where I sell my handmade candles.
+nlp_test.csv,TE09,english,missed,measurements,close phrasing,I measure customers and draft paper patterns for their clothes.
+nlp_test.csv,TR02,roman_urdu,missed,basic_stitching,missing synonym,Mujhe machine par kadhai karna aata hai.
+nlp_test.csv,TR02,roman_urdu,missed,machine_embroidery,close phrasing,Mujhe machine par kadhai karna aata hai.
+nlp_test.csv,TR02,roman_urdu,missed,machine_stitching,close phrasing,Mujhe machine par kadhai karna aata hai.
+nlp_test.csv,TR02,roman_urdu,false positive,hand_embroidery,ambiguous word,Mujhe machine par kadhai karna aata hai.
+nlp_test.csv,TR05,roman_urdu,false positive,customer_communication,ambiguous word,Main WhatsApp par order leti hoon aur Instagram par apni cheezein bechti hoon.
+nlp_test.csv,TR08,roman_urdu,missed,pricing_costing,missing synonym,Main har order ki qeemat ka hisaab lagati hoon.
+nlp_test.csv,TU01,urdu,missed,basic_stitching,missing synonym,میں دلہن کے لباس تیار کرتی ہوں۔
+nlp_test.csv,TU01,urdu,missed,bridal_wear,missing synonym,میں دلہن کے لباس تیار کرتی ہوں۔
+nlp_test.csv,TU01,urdu,missed,dress_stitching,missing synonym,میں دلہن کے لباس تیار کرتی ہوں۔
+nlp_test.csv,TU03,urdu,missed,beadwork,missing synonym,میں موتیوں سے ہار اور کنگن بناتی ہوں۔
+nlp_test.csv,TU09,urdu,missed,bookkeeping_basic,missing synonym,میں اپنی آمدنی اور خرچ کا حساب رکھتی ہوں۔

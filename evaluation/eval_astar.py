@@ -1,8 +1,3 @@
-"""Evaluate Module 3: path validity, path cost and A* vs. baseline searches.
-
-Run:  python -m evaluation.eval_astar
-For every (sample user, opportunity) pair that has missing skills we run A*, uniform-cost search and BFS.
-"""
 import numpy as np
 import pandas as pd
 
