@@ -1,14 +1,3 @@
-"""Evaluate Module 1: precision / recall / F1 of skill extraction on manually labelled descriptions.
-
-Run:  python -m evaluation.eval_nlp
-Gold labels = skills explicitly stated OR obviously implied by the rules. Three sets, 30-41 sentences each:
-  data/nlp_labeled.csv  DEV      written together with the vocabulary -> optimistic, do not report as accuracy
-  data/nlp_heldout.csv  DEV-2    written blind, scored once (F1 0.796), then USED to extend the vocabulary
-  data/nlp_test.csv     TEST     written blind, never used for tuning -> the number to report
-                                 (F1 0.758 before the vocabulary/rule fixes, see docs/BUG_LIST.md)
-All three were written by the project team / AI assistant, not by real users. Real user descriptions
-would very likely score lower - replace or extend the TEST set with them when possible.
-"""
 from collections import defaultdict
 
 import pandas as pd
@@ -27,7 +16,7 @@ def prf(tp: int, fp: int, fn: int) -> tuple[float, float, float]:
 def evaluate(fuzzy: bool = True, verbose: bool = True, dataset: str = "nlp_labeled.csv") -> dict:
     ex = SkillExtractor(fuzzy=fuzzy)
     df = pd.read_csv(DATA_DIR / dataset)
-    counts = defaultdict(lambda: [0, 0, 0])               # language -> [tp, fp, fn]
+    counts = defaultdict(lambda: [0, 0, 0])
     errors = []
     for row in df.itertuples():
         gold, pred = set(row.gold_skills.split(";")), set(ex.extract(row.text).skill_ids)

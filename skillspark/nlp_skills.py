@@ -1,13 +1,3 @@
-"""Module 1 - AI Skill Discovery (NLP + rule-based system).
-
-Pipeline
-    raw text -> normalise (Urdu letter variants, digits, Roman-Urdu spelling) -> tokenise
-    -> longest-phrase dictionary match (exact, then fuzzy) -> negation check
-    -> rule-based skill implications -> ExtractionResult
-
-Everything is dictionary/rule driven, so it runs offline with no paid API.
-The vocabulary lives in data/skills_vocab.json - extend it there, not in this file.
-"""
 from __future__ import annotations
 
 import re
@@ -19,7 +9,6 @@ from .config import FUZZY_MIN_LENGTH, FUZZY_THRESHOLD, RULE_CONFIDENCE
 from .data_loader import load_vocab
 from .schema import ExtractionResult, SkillMatch
 
-# --------------------------------------------------------------------------- normalisation
 _DIGIT_MAP = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 _CHAR_MAP = str.maketrans({
     "ي": "ی", "ى": "ی", "ې": "ی", "ئ": "ی", "ۓ": "ی",
@@ -32,24 +21,35 @@ _DIGRAPHS = [("dh", "d"), ("rh", "r"), ("kh", "k"), ("gh", "g"), ("bh", "b"),
              ("jh", "j"), ("ph", "f"), ("th", "t")]
 
 
+ROMAN_VARIANTS = {
+    "kai": "ke", "ky": "ke", "kay": "ke", "kye": "ke",
+    "kapry": "kapre", "kapray": "kapre", "kpre": "kapre", "kapde": "kapre", "kapray": "kapre",
+    "hy": "hai", "hay": "hai",
+    "houn": "hoon", "hon": "hoon", "hn": "hoon",
+    "mai": "main", "mae": "main",
+    "mjhe": "mujhe", "mujhay": "mujhe", "mujhy": "mujhe", "mujhko": "mujhe",
+    "bacho": "bachon", "bachun": "bachon", "bachcho": "bachon", "bachchon": "bachon",
+    "krti": "karti", "kerti": "karti", "krta": "karta", "kam": "kaam",
+    "tajarba": "tajurba", "tajurbah": "tajurba", "tajrba": "tajurba",
+}
+
+
 def _roman_key(token: str) -> str:
-    """Phonetic-ish key so that kadhai/kadai/kaddhai or silai/silaai map to the same string."""
     for a, b in _DIGRAPHS:
         token = token.replace(a, b)
     return re.sub(r"(.)\1+", r"\1", token)
 
 
 def normalize_text(text: str) -> str:
-    """Return a lower-cased, punctuation-free, spelling-normalised string (tokens joined by space)."""
     text = unicodedata.normalize("NFKC", text or "")
-    text = text.replace("\u200c", " ")                      # zero-width non-joiner used as a space in Urdu
+    text = text.replace("\u200c", " ")
     text = _DIACRITICS.sub("", text)
     text = text.translate(_DIGIT_MAP).translate(_CHAR_MAP).lower()
-    text = re.sub(r"n['’]t\b", " not", text)                # don't -> do not
+    text = re.sub(r"n['’]t\b", " not", text)
     text = re.sub(r"[^\w\s]|_", " ", text)
-    text = re.sub(r"(\d)([^\W\d_])", r"\1 \2", text)        # "5saal" -> "5 saal"
+    text = re.sub(r"(\d)([^\W\d_])", r"\1 \2", text)
     text = re.sub(r"([^\W\d_])(\d)", r"\1 \2", text)
-    tokens = [(_roman_key(t) if re.fullmatch(r"[a-z]+", t) else t) for t in text.split()]
+    tokens = [(_roman_key(ROMAN_VARIANTS.get(t, t)) if re.fullmatch(r"[a-z]+", t) else t) for t in text.split()]
     return " ".join(tokens)
 
 
@@ -57,10 +57,32 @@ def _norm_set(words: str) -> set[str]:
     return {normalize_text(w) for w in words.split("|")}
 
 
-# Negation: Urdu / Roman Urdu put the negator AFTER the skill ("kadhai nahi aati"),
-# English puts it BEFORE ("cannot do embroidery").
 NEG_AFTER = _norm_set("nahi|nahin|nhi|نہیں|نہی")
 NEG_BEFORE = _norm_set("no|not|cannot|never|without")
+
+LEARN_AFTER = _norm_set("seekhna|sikhna|sekhna|seekhni|sikhni|seekhne|sikhne|سیکھنا|سیکھنی|سیکھنے")
+LEARN_BEFORE = _norm_set("learn|learning")
+
+_NUMBER_WORDS = {
+    "en": "one=1|two=2|three=3|four=4|five=5|six=6|seven=7|eight=8|nine=9|ten=10|eleven=11|twelve=12|"
+          "fifteen=15|twenty=20|thirty=30|forty=40",
+    "roman": "ek=1|aik=1|do=2|teen=3|tin=3|char=4|chaar=4|panch=5|paanch=5|chhe=6|che=6|chay=6|saat=7|sat=7|"
+             "aath=8|nau=9|no=9|das=10|dus=10|gyarah=11|barah=12|baarah=12|pandrah=15|bees=20|tees=30|chalees=40",
+    "ur": "ایک=1|دو=2|تین=3|چار=4|پانچ=5|چھ=6|سات=7|آٹھ=8|نو=9|دس=10|گیارہ=11|بارہ=12|پندرہ=15|بیس=20|تیس=30|چالیس=40",
+}
+
+
+def _number_table(langs: tuple[str, ...]) -> dict[str, float]:
+    table = {}
+    for lang in langs:
+        for pair in _NUMBER_WORDS[lang].split("|"):
+            word, value = pair.split("=")
+            table.setdefault(normalize_text(word), float(value))
+    return table
+
+
+NUMBERS_ENGLISH = _number_table(("en", "ur", "roman"))
+NUMBERS_ROMAN = _number_table(("roman", "ur", "en"))
 
 YEAR_UNITS = _norm_set("year|years|yr|yrs|saal|sal|saalon|سال")
 MONTH_UNITS = _norm_set("month|months|mahine|mahina|مہینے|مہینہ|مہینوں")
@@ -68,14 +90,10 @@ HOUR_UNITS = _norm_set("hour|hours|hr|hrs|ghante|ghanta|ghantay|گھنٹے|گھ�
 DAY_WORDS = _norm_set("day|daily|roz|rozana|din|روز|روزانہ|دن")
 WEEK_WORDS = _norm_set("week|weekly|hafta|haftay|hafte|ہفتہ|ہفتے")
 
-# Customer context: "I cut patterns FOR TAILORS" names the customer, not the user's skill (BUG-04).
-# A person-noun skill phrase directly after "for/to" or directly before "ke liye / کے لیے" is ignored.
 PERSON_NOUNS = _norm_set("tailor|tailors|ladies tailor|darzi|darzan|درزی|درزن|لیڈیز ٹیلر|boutique|boutiques")
 CUSTOMER_BEFORE = _norm_set("for|to")
 CUSTOMER_AFTER = [normalize_text("ke liye"), normalize_text("کے لیے"), normalize_text("ko")]
 
-# Selling rule (BUG-03): a selling verb near a platform word => online_selling,
-# e.g. "sell them on Instagram", "واٹس ایپ پر بیچتی ہوں". Window = SELL_WINDOW tokens either side.
 SELL_WORDS = _norm_set("sell|sells|selling|sold|bechti|bechta|bechte|bechna|bech|bechti hoon|"
                        "بیچتی|بیچتا|بیچتے|بیچنا|بیچ|فروخت")
 PLATFORM_WORDS = _norm_set("online|instagram|insta|facebook|fb|whatsapp|daraz|tiktok|"
@@ -84,7 +102,7 @@ SELL_WINDOW = 5
 
 ROMAN_URDU_MARKERS = _norm_set(
     "main|mein|mujhe|hai|hain|hoon|hun|karti|karta|aati|aata|kaam|ka|ki|ke|aur|bhi|se|par|pe|ko|"
-    "nahi|silai|kadhai|saal|ghante|bachon|apni|ghar|lekin|roz|leti|deti|banati")
+    "nahi|silai|kadhai|saal|ghante|bachon|apni|ghar|lekin|roz|leti|deti|banati|lagati|seeti|kapre|tajurba")
 
 
 def detect_language(text: str) -> str:
@@ -98,15 +116,17 @@ def detect_language(text: str) -> str:
     return "roman_urdu" if len(tokens & ROMAN_URDU_MARKERS) >= 2 else "english"
 
 
-# --------------------------------------------------------------------------- numbers
-def extract_numbers(tokens: list[str]) -> tuple[float | None, float | None]:
-    """Find 'N years / N saal' and 'N hours / N ghante' in normalised tokens.
-    Limitations: digits only (no 'five' / 'paanch'); per-day hours are converted with a 6-day week."""
+def extract_numbers(tokens: list[str], language: str = "english") -> tuple[float | None, float | None]:
+    words = NUMBERS_ROMAN if language in ("roman_urdu", "mixed") else NUMBERS_ENGLISH
     years = hours = None
     for i, tok in enumerate(tokens[:-1]):
-        if not re.fullmatch(r"\d+(\.\d+)?", tok):
+        unit = tokens[i + 1]
+        if re.fullmatch(r"\d+(\.\d+)?", tok):
+            value = float(tok)
+        elif tok in words and unit in YEAR_UNITS | MONTH_UNITS | HOUR_UNITS:
+            value = words[tok]
+        else:
             continue
-        value, unit = float(tok), tokens[i + 1]
         if unit in YEAR_UNITS:
             years = max(years or 0, value)
         elif unit in MONTH_UNITS:
@@ -118,11 +138,10 @@ def extract_numbers(tokens: list[str]) -> tuple[float | None, float | None]:
             elif window & DAY_WORDS:
                 hours = min(value * 6, 70)
             else:
-                hours = min(value * 6, 70) if value <= 12 else value   # "4 hours" most likely means per day
+                hours = min(value * 6, 70) if value <= 12 else value
     return years, hours
 
 
-# --------------------------------------------------------------------------- extractor
 class SkillExtractor:
     MAX_N = 4
 
@@ -140,12 +159,11 @@ class SkillExtractor:
                         self.phrases_by_len[len(key.split())].append(key)
         self.max_n = min(self.MAX_N, max(self.phrases_by_len))
 
-    # -- lookup ------------------------------------------------------------
     def _lookup(self, gram: str, n: int) -> tuple[str, str, float, str] | None:
         skill = self.phrase_to_skill.get(gram)
         if skill:
             return skill, gram, 1.0, "exact"
-        singular = self._singular(gram)                   # English plurals: "fabrics" -> "fabric"
+        singular = self._singular(gram)
         if singular != gram and singular in self.phrase_to_skill:
             return self.phrase_to_skill[singular], gram, 1.0, "exact"
         if not self.fuzzy or len(gram) < FUZZY_MIN_LENGTH:
@@ -166,7 +184,6 @@ class SkillExtractor:
 
     @staticmethod
     def _singular(gram: str) -> str:
-        """Strip a plural 's' from Latin words of 4+ letters (not 'ss'): 'photos' -> 'photo'."""
         return " ".join(t[:-1] if re.fullmatch(r"[a-z]{3,}s", t) and not t.endswith("ss") else t
                         for t in gram.split())
 
@@ -181,7 +198,6 @@ class SkillExtractor:
 
     @staticmethod
     def _sells_online(tokens: list[str]) -> str | None:
-        """Return the matched text if a (non-negated) selling verb appears near a platform word."""
         for i, tok in enumerate(tokens):
             if tok not in SELL_WORDS:
                 continue
@@ -195,8 +211,6 @@ class SkillExtractor:
 
     @staticmethod
     def _tokens_close(a_tokens: list[str], b_tokens: list[str]) -> bool:
-        """Every word must match: identical, or (both long enough) similar enough. Short words must be exact,
-        which stops 'main silai' being read as 'machine silai'."""
         for a, b in zip(a_tokens, b_tokens):
             if a == b:
                 continue
@@ -206,14 +220,14 @@ class SkillExtractor:
                 return False
         return True
 
-    # -- main entry point --------------------------------------------------
     def extract(self, text: str) -> ExtractionResult:
         norm = normalize_text(text)
         tokens = norm.split()
         used = [False] * len(tokens)
         hits: list[tuple[int, SkillMatch]] = []
+        wanted_hits: list[SkillMatch] = []
 
-        for n in range(self.max_n, 0, -1):                       # longest phrases first
+        for n in range(self.max_n, 0, -1):
             for i in range(len(tokens) - n + 1):
                 if any(used[i:i + n]):
                     continue
@@ -227,6 +241,10 @@ class SkillExtractor:
                 if self._is_customer_context(tokens, i, n, gram):
                     continue
                 neg = bool(set(tokens[i + n:i + n + 2]) & NEG_AFTER) or bool(set(tokens[max(0, i - 3):i]) & NEG_BEFORE)
+                learn = bool(set(tokens[i + n:i + n + 3]) & LEARN_AFTER) or bool(set(tokens[max(0, i - 3):i]) & LEARN_BEFORE)
+                if learn:
+                    wanted_hits.append(SkillMatch(skill, gram, conf, method, negated=True))
+                    continue
                 hits.append((i, SkillMatch(skill, gram, conf, method, negated=neg)))
 
         hits.sort(key=lambda h: h[0])
@@ -236,21 +254,21 @@ class SkillExtractor:
             bucket = negative if m.negated else positive
             if m.skill_id not in bucket or m.confidence > bucket[m.skill_id].confidence:
                 bucket[m.skill_id] = m
-        negative = {k: v for k, v in negative.items() if k not in positive}   # a positive mention wins
+        negative = {k: v for k, v in negative.items() if k not in positive}
 
         sold = self._sells_online(tokens)
         if sold and "online_selling" not in positive and "online_selling" not in negative and "online_selling" in self.vocab:
             positive["online_selling"] = SkillMatch("online_selling", sold, RULE_CONFIDENCE, "rule")
 
-        matches = list(positive.values()) + self._apply_rules(positive, set(negative))
-        years, hours = extract_numbers(tokens)
+        wanted = {m.skill_id: m for m in wanted_hits if m.skill_id not in positive}
+        matches = list(positive.values()) + self._apply_rules(positive, set(negative) | set(wanted))
+        language = detect_language(text)
+        years, hours = extract_numbers(tokens, language)
         return ExtractionResult(
-            language=detect_language(text), matches=matches, negated=list(negative.values()),
-            experience_years=years, hours_per_week=hours, normalized_text=norm)
+            language=language, matches=matches, negated=list(negative.values()),
+            experience_years=years, hours_per_week=hours, normalized_text=norm, wanted=list(wanted.values()))
 
-    # -- rule-based inference ------------------------------------------------
     def _apply_rules(self, positive: dict[str, SkillMatch], blocked: set[str]) -> list[SkillMatch]:
-        """If a skill 'implies' another (dress stitching -> basic stitching) add it with lower confidence."""
         have, inferred, queue = set(positive), [], list(positive)
         while queue:
             src = queue.pop()
@@ -263,7 +281,6 @@ class SkillExtractor:
 
 
 def apply_resource_rules(skills: list[str], has_sewing_machine: bool) -> tuple[list[str], list[str]]:
-    """Profile-level rule: owns a sewing machine + can stitch => machine stitching."""
     notes, out = [], list(skills)
     if has_sewing_machine and "basic_stitching" in out and "machine_stitching" not in out:
         out.append("machine_stitching")

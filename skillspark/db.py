@@ -1,17 +1,3 @@
-"""SQLite persistence (stdlib sqlite3 only). Schema follows TRD section 7 / Design section 5:
-
-    users               user_id PK, name, description, experience_years, hours_per_week, has_sewing_machine,
-                        has_smartphone, created_at
-    user_skills         user_skill_id PK, user_id FK -> users, skill_id
-    opportunities       opportunity_id PK, title, category, required_skills, required_equipment, min_experience_years
-    learning_activities activity_id PK, skill_id, prerequisite, learning_hours        (one row per prerequisite edge)
-    predictions         prediction_id PK, user_id FK -> users, opportunity_id FK -> opportunities,
-                        predicted_income, low, high, currency, period, prediction_date
-
-`opportunities` and `learning_activities` are reference tables, refreshed from data/ on every connection so they
-always match the CSV/JSON files the models use. Training data stays in CSV files (TRD section 7).
-Only what the prototype needs is stored: no phone numbers, addresses or IDs.
-"""
 from __future__ import annotations
 
 import sqlite3
@@ -84,7 +70,6 @@ def _seed_reference_tables(conn: sqlite3.Connection) -> None:
 
 
 def _migrate_old_profiles(conn: sqlite3.Connection) -> None:
-    """Version 1 kept whole profiles as JSON in a `profiles` table. Copy them into `users` once, then drop it."""
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='profiles'").fetchone():
         return
     import json
@@ -115,7 +100,6 @@ def _insert_user(conn: sqlite3.Connection, profile: UserProfile, created_at: str
     return uid
 
 
-# ------------------------------------------------------------------ public API (unchanged for the app)
 def save_profile(profile: UserProfile, path=None) -> int:
     with closing(_connect(path)) as conn, conn:
         return _insert_user(conn, profile)

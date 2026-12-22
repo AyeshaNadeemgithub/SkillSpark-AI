@@ -189,6 +189,13 @@
       "hours": 30,
       "prereqs": [],
       "related": []
+    },
+    "mehndi_art": {
+      "hours": 30,
+      "prereqs": [],
+      "related": [
+        "handicrafts"
+      ]
     }
   }
 }

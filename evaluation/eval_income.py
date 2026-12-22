@@ -1,7 +1,3 @@
-"""Evaluate Module 4: MAE, MSE, RMSE, R^2 on a held-out test split + 5-fold cross-validation.
-
-Run:  python -m evaluation.eval_income
-"""
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression

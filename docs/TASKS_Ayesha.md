@@ -40,10 +40,16 @@ and ownership of the interfaces in `skillspark/schema.py` and `skillspark/pipeli
 11. Own the report's architecture chapter (use the diagram in `docs/TEAM_PLAN.md`).
 
 ## Definition of done
-- [ ] Held-out NLP set with P / R / F1 per language, plus error-analysis table
-- [ ] 30+ users in `users_sample.csv`, weight-tuning table, baseline comparison
-- [ ] `python -m pytest -q` passes; new features have tests
-- [ ] Your commits are on your branch and merged by pull request
+- [x] Held-out NLP set with P / R / F1 per language (`eval_nlp`, TEST F1 0.804), plus error-analysis table
+      (`evaluation/nlp_error_analysis.py` -> `evaluation/results/nlp_error_analysis.md`: 47% missing synonym, 42% close phrasing, 11% ambiguous word)
+- [x] Two known limitations fixed: number words (BUG-16) and "wants to learn" (BUG-15)
+- [x] 33 users in `users_sample.csv` (S14-S33 drafted by the AI assistant: **team must still re-judge the labels**)
+- [x] Weight-tuning table: 6 weight sets x 3 skill splits = 18 settings, tuned on 22 users, tested on 11
+      (`evaluation/tune_knn.py` -> `evaluation/results/knn_tuning.md`). Current weights are tied best, so they were kept
+- [x] Baseline comparison: cosine, Jaccard, most popular (leave-one-out), random (`eval_knn`)
+- [x] `python -m pytest -q` passes; new features have tests
+- [ ] BUG-08 and BUG-12 still open (see `docs/BUG_LIST.md`)
+- [ ] Commits on your branch and merged by pull request
 
 ## Questions you should be able to answer in the viva
 - Why do we normalise before matching? What does `_roman_key` do and what can go wrong with it?

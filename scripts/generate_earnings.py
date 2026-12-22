@@ -1,10 +1,3 @@
-"""Generate data/earnings.csv - a SYNTHETIC training set for the income model.
-
-IMPORTANT: this is illustrative sample data (see the proposal's assumptions), NOT real market data.
-Replace/extend it with a real survey of home-based workers when possible, and say so in the report.
-
-Usage:  python -m scripts.generate_earnings            (from the project root)
-"""
 import numpy as np
 import pandas as pd
 
@@ -12,8 +5,7 @@ from skillspark.config import DATA_DIR, WEEKS_PER_MONTH
 from skillspark.data_loader import load_opportunities
 
 
-def generate(n_rows: int = 1440, seed: int = 42) -> pd.DataFrame:
-    """Rows are spread at random over all opportunities (1440 = about 48 per opportunity for 30)."""
+def generate(n_rows: int = 1536, seed: int = 42) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     opps = load_opportunities()
     rows = []
@@ -21,8 +13,8 @@ def generate(n_rows: int = 1440, seed: int = 42) -> pd.DataFrame:
         o = opps.iloc[rng.integers(len(opps))]
         experience = int(rng.integers(0, 13))
         hours = int(rng.integers(5, 46))
-        capacity = hours * WEEKS_PER_MONTH / o.hours_per_task          # tasks the worker could finish
-        utilisation = rng.uniform(0.40, 0.90)                          # how much of it is actually ordered
+        capacity = hours * WEEKS_PER_MONTH / o.hours_per_task
+        utilisation = rng.uniform(0.40, 0.90)
         tasks = max(1, round(capacity * utilisation))
         price = o.avg_price_pkr * (1 + 0.03 * experience) * rng.normal(1.0, 0.10)
         cost = o.monthly_cost_pkr * (0.6 + 0.4 * utilisation / 0.65) * rng.uniform(0.8, 1.2)

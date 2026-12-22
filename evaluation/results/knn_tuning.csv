@@ -1,0 +1,19 @@
+weights,missing_share,tune R-precision,tune P@3
+W5 equipment heavy,0.75,0.864,0.667
+W1 current,0.75,0.864,0.652
+W3 more skills,0.75,0.864,0.652
+W6 experience heavy,0.75,0.864,0.652
+W1 current,0.9,0.855,0.652
+W5 equipment heavy,0.9,0.855,0.652
+W1 current,0.6,0.848,0.636
+W3 more skills,0.6,0.848,0.636
+W2 skills only,0.75,0.841,0.636
+W3 more skills,0.9,0.832,0.652
+W6 experience heavy,0.9,0.832,0.652
+W5 equipment heavy,0.6,0.826,0.636
+W6 experience heavy,0.6,0.826,0.636
+W2 skills only,0.6,0.826,0.621
+W4 equal,0.75,0.826,0.606
+W4 equal,0.6,0.811,0.591
+W2 skills only,0.9,0.809,0.636
+W4 equal,0.9,0.794,0.606

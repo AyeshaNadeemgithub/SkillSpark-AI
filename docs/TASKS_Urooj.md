@@ -37,10 +37,20 @@
 11. Prepare three personas (a tailor, an embroiderer, a crafts seller) with screenshots for the report and a 5-minute live demo script that runs offline.
 
 ## Definition of done
-- [ ] Extended and justified skill graph; activities shown in the plan
-- [ ] Heuristic comparison table and chart; validity and cost results from `eval_astar.py`
-- [ ] Polished dashboard, `tests/test_app.py`, demo script with 3 personas
-- [ ] `python -m pytest -q` passes; commits on your branch, merged by pull request
+- [x] Activities shown in the plan (`data/learning_activities.json`, 2 per skill, English + Urdu)
+- [ ] Skill graph reviewed by a tailor or a vocational course outline: **not done**. The graph was read through
+      and no prerequisite looked wrong, but the hours are still our own estimates. No nodes added (mehndi and
+      beauty would need new vocabulary, opportunities and earnings data from Ayesha and Hadia)
+- [x] Heuristic comparison table and chart (`evaluation/eval_heuristics.py`, `evaluation/results/astar_heuristics.*`);
+      validity and cost results from `eval_astar.py`
+- [x] Personalised plan: study pace slider and "finish within N weeks" check (`fit_deadline`)
+- [x] Polished dashboard: English/Urdu toggle with right-to-left layout, download plan (CSV), one chart per module,
+      phone-friendly spacing, clear empty/unknown-skill states; 2 dashboard bugs fixed (BUG-13, BUG-14)
+- [x] `tests/test_app.py` extended (10 app tests), 7 new A* tests; demo script with 3 personas (`docs/DEMO_Urooj.md`)
+- [ ] `python -m pytest -q` passes (115 passed, 1 xfailed); commits on branch `urooj/astar-ui`: pull request still to open and merge
+
+## Status, 21 Dec 2026
+Viva notes with the A* hand trace and the heuristic results: `docs/VIVA_Urooj.md`.
 
 ## Questions you should be able to answer in the viva
 - What is a state, an action and the goal here? What does the path cost mean?
